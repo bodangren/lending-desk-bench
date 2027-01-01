@@ -20,7 +20,7 @@ if [ "$#" -ne 1 ] || [ -z "${1:-}" ]; then
 fi
 ROUTE="$1"
 
-TIMEOUT_S="${BENCH_ROUTE_PREFLIGHT_TIMEOUT_S:-60}"
+TIMEOUT_S="${BENCH_ROUTE_PREFLIGHT_TIMEOUT_S:-10}"
 if ! [[ "$TIMEOUT_S" =~ ^[1-9][0-9]*$ ]] || [ "$TIMEOUT_S" -gt 600 ]; then
   fail "BENCH_ROUTE_PREFLIGHT_TIMEOUT_S must be an integer from 1 to 600"
 fi
@@ -154,15 +154,22 @@ const protocolOf = (entry) => {
   return null;
 };
 
-const endpointOf = (entry) => {
-  let settings = {};
+const hasUnresolvedReference = (text) => /\{(?:env|file):/.test(text);
+
+const settingsOf = (entry) => {
   if (Object.hasOwn(entry, "settings")) {
     if (!plain(entry.settings)) fail("the provider config is malformed");
-    settings = entry.settings;
-  } else if (Object.hasOwn(entry, "options")) {
-    if (!plain(entry.options)) fail("the provider config is malformed");
-    settings = entry.options;
+    return entry.settings;
   }
+  if (Object.hasOwn(entry, "options")) {
+    if (!plain(entry.options)) fail("the provider config is malformed");
+    return entry.options;
+  }
+  return {};
+};
+
+const endpointOf = (entry) => {
+  const settings = settingsOf(entry);
   let raw = "";
   for (const field of ["baseURL", "baseUrl", "api"]) {
     if (!Object.hasOwn(settings, field)) continue;
@@ -250,23 +257,46 @@ if (provider === "opencode-go") {
   const config = loadConfig(process.env.RESOLVE_OPENCODE_CONFIG || "");
   if (config.state === "malformed") fail("the provider config is malformed");
   protocol = "openai-completions";
-  baseUrl = validateDestination("https://opencode.ai/zen/v1", trustedHosts);
+  baseUrl = validateDestination("https://opencode.ai/inference/openai/v1", trustedHosts);
   credentialKind = "console";
 } else {
   const configPath = provider === "volcengine-agent-plan"
     ? process.env.RESOLVE_ARK_CONFIG || ""
     : process.env.RESOLVE_OPENCODE_CONFIG || "";
   const config = loadConfig(configPath);
-  if (config.state === "missing") fail("the provider config is missing");
+  const builtInKimi = provider === "kimi-code-plan-cn";
   if (config.state === "malformed") fail("the provider config is malformed");
-  const selected = extractEntry(config.doc, provider);
+  if (config.state === "missing" && !builtInKimi) fail("the provider config is missing");
+  const configDoc = config.state === "ok" ? config.doc : {};
+  const selected = extractEntry(configDoc, provider);
   if (selected.state === "malformed") fail("the provider config is malformed");
-  if (selected.state === "missing") fail("the provider protocol is unproven");
-  protocol = protocolOf(selected.entry);
-  if (!protocol) fail("the provider protocol is unproven");
-  const rawEndpoint = endpointOf(selected.entry);
-  baseUrl = validateDestination(rawEndpoint, trustedHosts);
-  credentialKind = "provider";
+  if (selected.state === "missing") {
+    if (!builtInKimi) fail("the provider protocol is unproven");
+    protocol = "openai-completions";
+    baseUrl = validateDestination("https://api.kimi.com/coding/v1", trustedHosts);
+    credentialKind = "provider";
+  } else {
+    const entry = selected.entry;
+    const settings = settingsOf(entry);
+    if (typeof settings.apiKey === "string" && hasUnresolvedReference(settings.apiKey)) {
+      fail("the provider credential is unresolved");
+    }
+    const hasProtocolOverride = Object.hasOwn(entry, "package") || Object.hasOwn(entry, "npm");
+    let hasEndpointOverride = Object.hasOwn(entry, "api");
+    for (const field of ["baseURL", "baseUrl", "api"]) {
+      if (Object.hasOwn(settings, field)) hasEndpointOverride = true;
+    }
+    if (builtInKimi && !hasProtocolOverride && !hasEndpointOverride) {
+      protocol = "openai-completions";
+      baseUrl = validateDestination("https://api.kimi.com/coding/v1", trustedHosts);
+    } else {
+      protocol = protocolOf(entry);
+      if (!protocol) fail("the provider protocol is unproven");
+      const rawEndpoint = endpointOf(entry);
+      baseUrl = validateDestination(rawEndpoint, trustedHosts);
+    }
+    credentialKind = "provider";
+  }
 }
 
 if (!protocol || !baseUrl || !credentialKind) fail("the route plan is incomplete");
@@ -313,18 +343,12 @@ esac
 # shellcheck source=opencode-host.sh
 source "$H/opencode-host.sh"
 
-CAPTURE_DIR="$(mktemp -d "${TMPDIR:-/tmp}/route-preflight.XXXXXX")" || fail "the probe folder could not be made"
-chmod 700 "$CAPTURE_DIR"
 CRED_STAGING=""
 cleanup() {
   if [ -n "${CRED_STAGING:-}" ]; then
     rm -rf -- "$CRED_STAGING" 2>/dev/null || true
     rmdir "$(dirname "$CRED_STAGING")" 2>/dev/null || true
     CRED_STAGING=""
-  fi
-  if [ -n "${CAPTURE_DIR:-}" ]; then
-    rm -rf -- "$CAPTURE_DIR" 2>/dev/null || true
-    CAPTURE_DIR=""
   fi
   if declare -F opencode_host_cleanup >/dev/null 2>&1; then
     opencode_host_cleanup >/dev/null 2>&1 || true
@@ -365,9 +389,6 @@ fi
 command -v podman >/dev/null 2>&1 || fail "podman is unavailable"
 IMAGE="${BENCH_AGENT_IMAGE:-docker.io/library/node@sha256:6c74791e557ce11fc957704f6d4fe134a7bc8d6f5ca4403205b2966bd488f6b3}"
 TIMEOUT_MS=$(( TIMEOUT_S * 1000 ))
-PODMAN_OUT="$CAPTURE_DIR/podman.out"
-PODMAN_ERR="$CAPTURE_DIR/podman.err"
-( umask 077; : > "$PODMAN_OUT"; : > "$PODMAN_ERR" )
 
 podman_args=(run --rm -i --pull=never --read-only
   --tmpfs /tmp:rw,nosuid,nodev,noexec,size=512m
@@ -400,7 +421,7 @@ podman_args=(run --rm -i --pull=never --read-only
 
 RC=0
 set +e
-timeout --kill-after=5 "$TIMEOUT_S" podman "${podman_args[@]}" < "$PAYLOAD" > "$PODMAN_OUT" 2> "$PODMAN_ERR"
+timeout --kill-after=5 "$TIMEOUT_S" podman "${podman_args[@]}" < "$PAYLOAD" > /dev/null 2>&1
 RC=$?
 set -e
 case "$RC" in

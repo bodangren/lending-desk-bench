@@ -13,6 +13,7 @@ const PROTOCOLS = new Set([
   "google-generate-content",
 ]);
 const PROMPT = "Reply with one letter.";
+const UNRESOLVED_REFERENCE = /\{(?:env|file):/;
 
 function plain(value) {
   return value !== null && typeof value === "object" && !Array.isArray(value);
@@ -25,7 +26,29 @@ function fail(code, reason) {
 
 function usableText(value) {
   return typeof value === "string" && value.trim() !== "" && value !== "inert" &&
-    !/[\r\n\0]/.test(value);
+    !/[\r\n\0]/.test(value) && !UNRESOLVED_REFERENCE.test(value);
+}
+
+function isBannedMiniMaxM3(model) {
+  const normalized = model.toLowerCase().replaceAll("_", "-");
+  return normalized === "minimax-m3" || normalized === "minimaxm3";
+}
+
+function oauthEndpointAllowed(provider, baseUrl) {
+  const normalized = baseUrl.replace(/\/+$/, "");
+  if (provider === "opencode-go") {
+    return normalized === "https://opencode.ai/zen/go" ||
+      normalized.startsWith("https://opencode.ai/zen/go/") ||
+      normalized === "https://opencode.ai/inference/go" ||
+      normalized.startsWith("https://opencode.ai/inference/go/");
+  }
+  const expected = {
+    "opencode": "https://opencode.ai/inference/openai/v1",
+    "kimi-code-plan-cn": "https://api.kimi.com/coding/v1",
+    "minimax-cn-coding-plan": "https://api.minimaxi.com/v1",
+    "openai": "https://api.openai.com/v1",
+  }[provider];
+  return typeof expected === "string" && normalized === expected;
 }
 
 function parseTimeout(value) {
@@ -331,10 +354,11 @@ async function main() {
     .split(",")
     .map((entry) => entry.trim().toLowerCase())
     .filter(Boolean);
-  const timeoutMs = parseTimeout(process.env.ROUTE_PREFLIGHT_TIMEOUT_MS || "60000");
+  const timeoutMs = parseTimeout(process.env.ROUTE_PREFLIGHT_TIMEOUT_MS || "10000");
 
   if (!/^[A-Za-z0-9][A-Za-z0-9.-]*$/.test(provider)) fail(2, "the provider is invalid");
   if (!/^[A-Za-z0-9][A-Za-z0-9._:+/\-]*$/.test(model)) fail(2, "the model is invalid");
+  if (isBannedMiniMaxM3(model)) fail(2, "the route is banned: MiniMax M3");
   if (!PROTOCOLS.has(protocol)) fail(2, "the protocol or token cap is unsupported");
   if (timeoutMs === null) fail(2, "the timeout is invalid");
   const baseUrl = validateBaseUrl(baseUrlRaw, trustedHosts);
@@ -351,6 +375,9 @@ async function main() {
   }
   const credential = parseCredential(rawCredential, provider);
   if (!credential) fail(2, "the credential payload is invalid");
+  if (credential.type === "oauth" && !oauthEndpointAllowed(provider, baseUrl.toString())) {
+    fail(2, "the OAuth destination is not the subscription endpoint");
+  }
 
   const request = buildRequest(protocol, provider, model, credential);
   if (!request) fail(2, "the request could not be built with a token cap");

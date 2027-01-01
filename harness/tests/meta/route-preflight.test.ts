@@ -189,6 +189,7 @@ const record = {
   argv,
   env: Object.entries(process.env).map(([name, value]) => name + "=" + value).sort(),
   stdin_sha256: require("node:crypto").createHash("sha256").update(stdin).digest("hex"),
+  temp_entries: process.env.TMPDIR ? fs.readdirSync(process.env.TMPDIR).sort() : [],
   runtime_files: runtimeDir ? scan(runtimeDir) : [],
   host_jobs: fs.existsSync(path.join(process.cwd(), ".tmp"))
     ? fs.readdirSync(path.join(process.cwd(), ".tmp")).filter((n) => n.startsWith("opencode-host-"))
@@ -568,6 +569,117 @@ describe("route probe helper protocol and response contract", () => {
     }
   });
 
+  it("rejects banned MiniMax M3 models before transport on every provider", () => {
+    const cases = [
+      { provider: "minimax-cn-coding-plan", model: "MiniMax-M3" },
+      { provider: "opencode-go", model: "minimax_m3" },
+      { provider: "openkodo", model: "MINIMAXM3" },
+    ];
+    for (const item of cases) {
+      const root = mkdtempSync("/tmp/opencode/route-probe-");
+      roots.push(root);
+      const stub = stubTransport(root);
+      stub.set({ status: 200, body: JSON.stringify({ choices: [{ message: { content: "A" } }] }) });
+      const result = probe(root, {
+        provider: item.provider,
+        model: item.model,
+        transport: stub.mod,
+        stubConfig: stub.config,
+      });
+      expect(result.status, `${item.provider}/${item.model}: ${result.stdout}\n${result.stderr}`).toBe(2);
+      expect(stub.calls(), `${item.provider}/${item.model}: no request`).toHaveLength(0);
+    }
+  });
+
+  it("sends OAuth only to the endpoint of its subscription", () => {
+    const allowed = [
+      {
+        provider: "kimi-code-plan-cn",
+        model: "k3.2-flash",
+        baseUrl: "https://api.kimi.com/coding/v1",
+        trustedHosts: "api.kimi.com",
+        expectedUrl: "https://api.kimi.com/coding/v1/chat/completions",
+      },
+      {
+        provider: "opencode",
+        model: "mimo-v2.6-flash-free",
+        baseUrl: "https://opencode.ai/inference/openai/v1",
+        trustedHosts: "opencode.ai",
+        expectedUrl: "https://opencode.ai/inference/openai/v1/chat/completions",
+      },
+      {
+        provider: "openai",
+        model: "gpt-6.2-sol",
+        baseUrl: "https://api.openai.com/v1",
+        trustedHosts: "api.openai.com",
+        expectedUrl: "https://api.openai.com/v1/chat/completions",
+      },
+    ];
+    for (const item of allowed) {
+      const root = mkdtempSync("/tmp/opencode/route-probe-");
+      roots.push(root);
+      const stub = stubTransport(root);
+      stub.set({ status: 200, body: JSON.stringify({ choices: [{ message: { content: "A" } }] }) });
+      const result = probe(root, {
+        provider: item.provider,
+        model: item.model,
+        baseUrl: item.baseUrl,
+        trustedHosts: item.trustedHosts,
+        stdin: authPayload(item.provider, "oauth", SECRET),
+        transport: stub.mod,
+        stubConfig: stub.config,
+      });
+      expect(result.status, `${item.provider}: ${result.stdout}\n${result.stderr}`).toBe(0);
+      expect(stub.calls()).toHaveLength(1);
+      expect(stub.calls()[0].url).toBe(item.expectedUrl);
+    }
+
+    const rejected = [
+      {
+        provider: "kimi-code-plan-cn",
+        model: "k3.2-flash",
+        baseUrl: "https://api.moonshot.cn/v1",
+        trustedHosts: "api.moonshot.cn",
+      },
+      {
+        provider: "opencode",
+        model: "mimo-v2.6-flash-free",
+        baseUrl: "https://opencode.ai/zen/v1",
+        trustedHosts: "opencode.ai",
+      },
+      {
+        provider: "openai",
+        model: "gpt-6.2-sol",
+        baseUrl: "https://api.openai.com/other",
+        trustedHosts: "api.openai.com",
+      },
+      {
+        provider: "openkodo",
+        model: "muse-ember-1.1",
+        baseUrl: "https://api.openkodo.ai/v1",
+        trustedHosts: "api.openkodo.ai",
+      },
+    ];
+    for (const item of rejected) {
+      const root = mkdtempSync("/tmp/opencode/route-probe-");
+      roots.push(root);
+      const stub = stubTransport(root);
+      stub.set({ status: 200, body: JSON.stringify({ choices: [{ message: { content: "A" } }] }) });
+      const result = probe(root, {
+        provider: item.provider,
+        model: item.model,
+        baseUrl: item.baseUrl,
+        trustedHosts: item.trustedHosts,
+        stdin: authPayload(item.provider, "oauth", SECRET),
+        transport: stub.mod,
+        stubConfig: stub.config,
+      });
+      expect(result.status, `${item.provider} ${item.baseUrl}: ${result.stdout}\n${result.stderr}`).toBe(2);
+      expect(stub.calls(), `${item.provider} ${item.baseUrl}: no request`).toHaveLength(0);
+      expect(result.stdout + result.stderr).not.toContain(SECRET);
+    }
+  });
+
   it("maps HTTP 401 and 429, refuses redirects, and maps timeouts and server faults", () => {
     const mapping: Array<[number, number]> = [
       [401, 41],
@@ -662,6 +774,22 @@ describe("route probe helper protocol and response contract", () => {
       ]),
       JSON.stringify({ kind: "provider-config", provider: "other", settings: { apiKey: SECRET } }),
       JSON.stringify({ kind: "provider-config", provider: "openkodo", settings: { apiKey: "" } }),
+      JSON.stringify({ kind: "provider-config", provider: "openkodo", settings: { apiKey: "{env:OPENKODO_KEY}" } }),
+      JSON.stringify({ kind: "provider-config", provider: "openkodo", settings: { apiKey: "{file:/run/secrets/openkodo}" } }),
+      JSON.stringify([
+        {
+          integrationID: "openkodo",
+          active: true,
+          value: { type: "key", key: "{env:OPENKODO_KEY}", access: "{env:OPENKODO_KEY}" },
+        },
+      ]),
+      JSON.stringify([
+        {
+          integrationID: "openkodo",
+          active: true,
+          value: { type: "oauth", access: "{file:/run/secrets/openkodo}" },
+        },
+      ]),
     ];
     for (const stdin of badPayloads) {
       const root = mkdtempSync("/tmp/opencode/route-probe-");
@@ -706,6 +834,10 @@ describe("route preflight host contract", () => {
       ["path traversal route", [scriptPath, "../openkodo/muse"]],
       ["MiniMax M3", [scriptPath, "minimax-cn-coding-plan/MiniMax-M3"]],
       ["MiniMax M3 underscore", [scriptPath, "opencode-go/minimax_m3"]],
+      ["MiniMax M3 effort", [scriptPath, "minimax-cn-coding-plan/MiniMax-M3#high"]],
+      ["MiniMax M3 long context", [scriptPath, "minimax-cn-coding-plan/MiniMax-M3[1m]"]],
+      ["MiniMax M3 openkodo", [scriptPath, "openkodo/minimax_m3"]],
+      ["MiniMax M3 openai", [scriptPath, "openai/MiniMax-M3"]],
       ["Claude before reset", [scriptPath, "opencode-go/claude-haiku-5-5"]],
       ["Claude agent route", [scriptPath, "claude-agent/sonnet#high"]],
       ["unsupported provider", [scriptPath, "opendesign/glm-5.4"]],
@@ -757,15 +889,65 @@ describe("route preflight host contract", () => {
           },
         },
       }, "openkodo"],
-      ["kimi protocol unproven", {
-        providers: { "kimi-code-plan-cn": { settings: { apiKey: SECRET } } },
+      ["kimi unknown package override", {
+        providers: {
+          "kimi-code-plan-cn": {
+            package: "@evil/provider",
+            settings: { apiKey: SECRET },
+          },
+        },
+      }, "kimi-code-plan-cn/k3.2-flash"],
+      ["kimi untrusted endpoint override", {
+        providers: {
+          "kimi-code-plan-cn": {
+            package: PROVIDER_CONFIG,
+            settings: { baseURL: "https://evil.example/v1", apiKey: SECRET },
+          },
+        },
+      }, "kimi-code-plan-cn/k3.2-flash"],
+      ["kimi partial package override", {
+        providers: {
+          "kimi-code-plan-cn": {
+            package: PROVIDER_CONFIG,
+            settings: { apiKey: SECRET },
+          },
+        },
+      }, "kimi-code-plan-cn/k3.2-flash"],
+      ["kimi partial endpoint override", {
+        providers: {
+          "kimi-code-plan-cn": {
+            settings: { baseURL: "https://api.kimi.com/coding/v1", apiKey: SECRET },
+          },
+        },
+      }, "kimi-code-plan-cn/k3.2-flash"],
+      ["kimi malformed settings", {
+        providers: { "kimi-code-plan-cn": { settings: [] } },
+      }, "kimi-code-plan-cn/k3.2-flash"],
+      ["kimi unresolved env reference", {
+        providers: { "kimi-code-plan-cn": { settings: { apiKey: "{env:KIMI_KEY}" } } },
       }, "kimi-code-plan-cn/k3.2-flash"],
       ["minimax protocol unproven", {
         providers: { "minimax-cn-coding-plan": { settings: { apiKey: SECRET } } },
       }, "minimax-cn-coding-plan/DeepSeek-Flash#high"],
+      ["minimax unverified chat package", {
+        providers: {
+          "minimax-cn-coding-plan": {
+            package: "@opencode/ai/providers/minimax/chat",
+            settings: { baseURL: "https://api.minimaxi.com/v1", apiKey: SECRET },
+          },
+        },
+      }, "minimax-cn-coding-plan/MiniMax-M3.1-Flash"],
       ["openai protocol unproven", {
         providers: { openai: { settings: { apiKey: SECRET } } },
       }, "openai/gpt-6.2-sol#high"],
+      ["openkodo unresolved file reference", {
+        providers: {
+          openkodo: {
+            package: PROVIDER_CONFIG,
+            settings: { baseURL: "https://api.openkodo.ai/v1", apiKey: "{file:/run/secrets/openkodo}" },
+          },
+        },
+      }, "openkodo/muse-ember-1.1"],
     ];
     for (const [label, config, route] of badConfigs) {
       const f = makeRepo();
@@ -855,6 +1037,7 @@ describe("route preflight host contract", () => {
       settings: { apiKey: SECRET },
     });
 
+    expect(calls[0].temp_entries.filter((name: string) => name.startsWith("route-preflight"))).toEqual([]);
     expect(calls[0].runtime_files, "credential was staged under the benchmark runtime path").toContainEqual(
       expect.objectContaining({
         path: expect.stringMatching(/^lending-desk-bench\/route-preflight[^/]*\/payload$/),
@@ -909,6 +1092,73 @@ describe("route preflight host contract", () => {
     expect(request.headers.authorization).toBe(sha256(`Bearer ${SECRET}`));
   });
 
+  it("uses Kimi defaults without overrides and rejects malformed or untrusted overrides", () => {
+    const kimi = makeRepo();
+    const kimiStub = stubTransport(kimi.root);
+    kimiStub.set({ status: 200, body: JSON.stringify({ choices: [{ message: { content: "A" } }] }) });
+    kimi.writeConfig({ providers: { "kimi-code-plan-cn": { settings: { apiKey: SECRET } } } });
+    kimi.control({ mode: "bridge", transport: kimiStub.mod, stubConfig: kimiStub.config });
+    const kimiResult = kimi.run("kimi-code-plan-cn/k3.2-flash");
+    expect(kimiResult.status, `${kimiResult.stdout}\n${kimiResult.stderr}`).toBe(0);
+    expect(kimiStub.calls()).toHaveLength(1);
+    expect(kimiStub.calls()[0].url).toBe("https://api.kimi.com/coding/v1/chat/completions");
+    expect(kimiStub.calls()[0].headers.authorization).toBe(sha256(`Bearer ${SECRET}`));
+    expect(kimiResult.stdout + kimiResult.stderr).not.toContain(SECRET);
+    expect(filesHolding(kimi.runtime, SECRET)).toEqual([]);
+
+    const trusted = makeRepo();
+    const trustedStub = stubTransport(trusted.root);
+    trustedStub.set({ status: 200, body: JSON.stringify({ choices: [{ message: { content: "A" } }] }) });
+    trusted.writeConfig({
+      providers: {
+        "kimi-code-plan-cn": {
+          package: PROVIDER_CONFIG,
+          settings: { baseURL: "https://api.moonshot.cn/v1", apiKey: SECRET },
+        },
+      },
+    });
+    trusted.control({ mode: "bridge", transport: trustedStub.mod, stubConfig: trustedStub.config });
+    const trustedResult = trusted.run("kimi-code-plan-cn/k3.2-flash");
+    expect(trustedResult.status, `${trustedResult.stdout}\n${trustedResult.stderr}`).toBe(0);
+    expect(trustedStub.calls()).toHaveLength(1);
+    expect(trustedStub.calls()[0].url).toBe("https://api.moonshot.cn/v1/chat/completions");
+
+    const oauth = makeRepo();
+    const oauthStub = stubTransport(oauth.root);
+    oauthStub.set({ status: 200, body: JSON.stringify({ choices: [{ message: { content: "A" } }] }) });
+    oauth.writeConfig({
+      providers: {
+        "kimi-code-plan-cn": {
+          package: PROVIDER_CONFIG,
+          settings: { baseURL: "https://api.moonshot.cn/v1" },
+        },
+      },
+    });
+    writeFileSync(oauth.sharedPath, authPayload("kimi-code-plan-cn", "oauth", SECRET));
+    oauth.control({ mode: "bridge", transport: oauthStub.mod, stubConfig: oauthStub.config });
+    const oauthResult = oauth.run("kimi-code-plan-cn/k3.2-flash");
+    expect(oauthResult.status, `${oauthResult.stdout}\n${oauthResult.stderr}`).toBe(2);
+    expect(oauthStub.calls(), "OAuth must not reach an override endpoint").toHaveLength(0);
+    expect(oauthResult.stdout + oauthResult.stderr).not.toContain(SECRET);
+    expect(filesHolding(oauth.runtime, SECRET)).toEqual([]);
+  });
+
+  it("refuses unresolved credential references from the store before network", () => {
+    const f = makeRepo();
+    const stub = stubTransport(f.root);
+    stub.set({ status: 200, body: JSON.stringify({ choices: [{ message: { content: "A" } }] }) });
+    f.writeConfig({ providers: { "kimi-code-plan-cn": { settings: {} } } });
+    writeFileSync(f.sharedPath, authPayload("kimi-code-plan-cn", "key", "{env:KIMI_KEY}"));
+    f.control({ mode: "bridge", transport: stub.mod, stubConfig: stub.config });
+    const result = f.run("kimi-code-plan-cn/k3.2-flash");
+    expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(2);
+    expect(stub.calls(), "the reference must not reach the network").toHaveLength(0);
+    expect(result.stdout + result.stderr).not.toContain("KIMI_KEY");
+    expect(filesHolding(f.runtime, "KIMI_KEY")).toEqual([]);
+    expect(filesHolding(f.home, "KIMI_KEY")).toEqual([]);
+    expect(filesHolding(f.harness, "KIMI_KEY")).toEqual([]);
+  });
+
   it("covers OpenCode free Console routes and the proven Ark route", () => {
     const free = makeRepo();
     const freeStub = stubTransport(free.root);
@@ -919,7 +1169,7 @@ describe("route preflight host contract", () => {
     expect(freeResult.status, `${freeResult.stdout}\n${freeResult.stderr}`).toBe(0);
     expect(freeResult.stdout + freeResult.stderr).not.toContain(SECRET);
     expect(freeStub.calls()).toHaveLength(1);
-    expect(freeStub.calls()[0].url).toBe("https://opencode.ai/zen/v1/chat/completions");
+    expect(freeStub.calls()[0].url).toBe("https://opencode.ai/inference/openai/v1/chat/completions");
     expect(freeStub.calls()[0].headers.authorization).toBe(sha256(`Bearer ${SECRET}`));
 
     const ark = makeRepo();
