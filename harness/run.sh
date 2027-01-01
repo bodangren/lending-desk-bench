@@ -24,14 +24,46 @@ validate_run_id "$RUN_ID"
 case "$ARM" in a|b) ;; *) echo "arm must be a or b" >&2; exit 2 ;; esac
 # shellcheck source=ark-provider.sh
 source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/ark-provider.sh"
+
+provider_is_generic() {
+  case "$1" in
+    minimax-cn-coding-plan|openkodo|kimi-code-plan-cn|openai) return 0 ;;
+  esac
+  return 1
+}
+
+model_is_minimax_m3() {
+  local normalized="${1,,}"
+  normalized="${normalized//_/-}"
+  [ "$normalized" = "minimax-m3" ] || [ "$normalized" = "minimaxm3" ]
+}
+
+claude_reset_open() {
+  BENCH_CLAUDE_CHECK_NOW="${BENCH_CLAUDE_CHECK_NOW:-}" node -e '
+const raw = process.env.BENCH_CLAUDE_CHECK_NOW;
+const now = raw ? Date.parse(raw) : Date.now();
+process.exit(Number.isFinite(now) && now >= Date.parse("2027-01-05T15:00:00+07:00") ? 0 : 1);
+'
+}
+
+if model_is_minimax_m3 "$MODEL"; then
+  echo "MiniMax M3 is not allowed" >&2
+  exit 2
+fi
+if { [ "$PROVIDER" = "claude-agent" ] || [ "$PROVIDER" = "claude" ] || [[ "$MODEL" =~ [Cc][Ll][Aa][Uu][Dd][Ee] ]]; } && ! claude_reset_open; then
+  echo "Claude is not allowed before 2027-01-05T15:00:00+07:00" >&2
+  exit 2
+fi
 # The Ark Agent Plan runs the same OpenCode container path as opencode-go, but
 # only the glm-5.3-flash route is allowed. The `opencode` provider carries the
-# free routes of the same Console credential. `local` keeps the overlay and
+# free routes of the same Console credential. The planned providers use the
+# isolated provider credential helper. `local` keeps the overlay and
 # calibration path; runtime probes are harness checks, not agent runs.
 if [ "$PROVIDER" != "opencode-go" ] && [ "$PROVIDER" != "opencode" ] && [ "$PROVIDER" != "local" ] && \
+   ! provider_is_generic "$PROVIDER" && \
    ! ark_is_route "$PROVIDER" "$MODEL" && \
    [ "${AGENT_SKIP:-0}" != "1" ] && [ -z "${BENCH_RUNTIME_PROBE:-}" ]; then
-  echo "unsupported agent provider: $PROVIDER (only opencode-go, opencode, and the Ark route run agents)" >&2
+  echo "unsupported agent provider: $PROVIDER (only opencode-go, opencode, the planned provider routes, and the Ark route run agents)" >&2
   exit 2
 fi
 
@@ -94,7 +126,7 @@ source "$H/opencode-host.sh"
 WORK="$ROOT/runs/$RUN_ID"
 OUT="$WORK/artifacts"
 CAND="$WORK/candidate"
-if [ "$PROVIDER" = "opencode-go" ] || [ "$PROVIDER" = "opencode" ] || ark_is_route "$PROVIDER" "$MODEL"; then
+if [ "$PROVIDER" = "opencode-go" ] || [ "$PROVIDER" = "opencode" ] || provider_is_generic "$PROVIDER" || ark_is_route "$PROVIDER" "$MODEL"; then
   # O1: the run uses the model's default variant; THINKING never reaches the agent.
   THINKING="default"
 else
@@ -349,9 +381,13 @@ write_opencode_identity() {
     rg_path="$5" rg_sha256="$6" rg_version="$7" runtime_flags_json="$8" cli_flags_json="$9"
   local credential_json='{"integration":"opencode","method":"oauth","refresh_token_delivered":false}'
   local ark_provider=""
+  local provider_credential=""
   if ark_is_route "$PROVIDER" "$MODEL"; then
     credential_json='{"integration":"volcengine-agent-plan","method":"standalone","refresh_token_delivered":false}'
     ark_provider="$PROVIDER"
+  elif provider_is_generic "$PROVIDER"; then
+    credential_json='{"integration":"'"$PROVIDER"'","method":"standalone","refresh_token_delivered":false}'
+    provider_credential="$PROVIDER"
   fi
   RUN_ID="$RUN_ID" ARM="$ARM" MODEL_REF="$PROVIDER/$MODEL" IMAGE_REF="$image_ref" \
     OPENCODE_PATH="$opencode_path" OPENCODE_SHA256="$opencode_sha256" OPENCODE_VERSION="$opencode_version" \
@@ -359,7 +395,7 @@ write_opencode_identity() {
     RG_PATH="$rg_path" RG_SHA256="$rg_sha256" RG_VERSION="$rg_version" \
     SKILLS_DIR="$OUT/executor/skills" \
     RUNTIME_FLAGS_JSON="$runtime_flags_json" CLI_FLAGS_JSON="$cli_flags_json" \
-    CREDENTIAL_JSON="$credential_json" ARK_PROVIDER="$ark_provider" \
+    CREDENTIAL_JSON="$credential_json" ARK_PROVIDER="$ark_provider" PROVIDER_CREDENTIAL="$provider_credential" \
     COHORT_ID="${BENCH_EXECUTOR_COHORT_ID:-}" \
     IDENTITY_PATH="$OUT/execution-identity.json" COHORT_PATH="$OUT/executor-cohort.json" HARNESS_DIR="$H" \
     BINARY_RECORD_PATH="$OUT/executor/opencode-binary.json" \
@@ -389,7 +425,7 @@ const identity = {
   runtime_flags: runtimeFlags, runtime_flags_sha256: sha(JSON.stringify(runtimeFlags)),
   cli_flags: cliFlags, cli_flags_sha256: sha(JSON.stringify(cliFlags)),
   credential: JSON.parse(E.CREDENTIAL_JSON),
-  ...(E.ARK_PROVIDER ? { provider: E.ARK_PROVIDER } : {}),
+  ...(E.ARK_PROVIDER ? { provider: E.ARK_PROVIDER } : E.PROVIDER_CREDENTIAL ? { provider: E.PROVIDER_CREDENTIAL } : {}),
 };
 fs.writeFileSync(E.IDENTITY_PATH, JSON.stringify(identity, null, 2) + "\n");
 const cohort = {
@@ -620,7 +656,7 @@ run_agent_container() {
 
   # FR-4: resolve the catalog route and write the config before FR-3 staging.
   # Catalog models keep their exact bytes. A route failure exits the script.
-  local model_missing=0 model_entry_file="" config_tmp config_path catalog_rc=0 config_generator catalog_scanner provider_entry=0
+  local model_missing=0 model_entry_file="" config_tmp config_path catalog_rc=0 config_generator catalog_scanner provider_entry=0 provider_meta_file=""
   config_path="$OUT/executor/opencode.json"
   config_tmp="$OUT/executor/opencode.json.tmp"
   mkdir -p "$OUT/executor" || { echo "could not create OpenCode config directory" >&2; exit 2; }
@@ -986,6 +1022,46 @@ process.stdout.write(JSON.stringify(entry) + "\n");
     fi
     fi
   fi
+  if provider_is_generic "$PROVIDER"; then
+    provider_meta_file="$OUT/executor/provider-config.json"
+    PROVIDER_ID="$PROVIDER" OUT_META="$provider_meta_file" \
+      BENCH_OPENCODE_CONFIG="${BENCH_OPENCODE_CONFIG:-$HOME/.config/opencode/opencode.json}" node -e '
+const fs = require("node:fs");
+const secretKey = /^(apiKey|key|token|secret|password|headers?|auth|authorization|access|refresh|credential)$/i;
+const clean = (value) => {
+  if (Array.isArray(value)) return value.map(clean);
+  if (value && typeof value === "object") {
+    const out = {};
+    for (const [key, item] of Object.entries(value)) {
+      if (secretKey.test(key)) continue;
+      out[key] = clean(item);
+    }
+    return out;
+  }
+  return value;
+};
+let doc = null;
+try { doc = JSON.parse(fs.readFileSync(process.env.BENCH_OPENCODE_CONFIG, "utf8")); } catch {}
+let entry = null;
+if (doc && typeof doc === "object") {
+  const providers = doc.providers && typeof doc.providers === "object" && !Array.isArray(doc.providers) ? doc.providers : {};
+  const legacy = doc.provider && typeof doc.provider === "object" && !Array.isArray(doc.provider) ? doc.provider : {};
+  const raw = providers[process.env.PROVIDER_ID] && typeof providers[process.env.PROVIDER_ID] === "object"
+    ? providers[process.env.PROVIDER_ID]
+    : legacy[process.env.PROVIDER_ID] && typeof legacy[process.env.PROVIDER_ID] === "object"
+      ? legacy[process.env.PROVIDER_ID] : null;
+  if (raw !== null) {
+    const cleaned = clean(raw);
+    entry = {};
+    for (const field of ["name", "package", "npm", "api", "settings", "discovery", "models"]) {
+      if (Object.hasOwn(cleaned, field)) entry[field] = cleaned[field];
+    }
+  }
+}
+fs.writeFileSync(process.env.OUT_META, JSON.stringify(entry ?? {}));
+' || { rm -f "$provider_meta_file"; provider_meta_file=""; }
+  fi
+
   config_generator='
 const fs = require("node:fs");
 const armB = process.env.ARM_B === "1";
@@ -1004,7 +1080,23 @@ const config = {
       .map((resource) => ({ action: "skill", resource, effect: "allow" })) : []),
   ],
 };
-if (process.env.MODEL_MISSING === "1") {
+if (process.env.PROVIDER_META_PATH) {
+  const separator = process.env.MODEL_REF.indexOf("/");
+  const providerID = process.env.MODEL_REF.slice(0, separator);
+  const modelID = process.env.MODEL_REF.slice(separator + 1);
+  let meta = {};
+  try {
+    const raw = JSON.parse(fs.readFileSync(process.env.PROVIDER_META_PATH, "utf8"));
+    if (raw && typeof raw === "object" && !Array.isArray(raw)) meta = raw;
+  } catch {}
+  const models = meta.models && typeof meta.models === "object" && !Array.isArray(meta.models) ? { ...meta.models } : {};
+  if (process.env.MODEL_MISSING === "1") {
+    models[modelID] = JSON.parse(fs.readFileSync(process.env.MODEL_ENTRY_PATH, "utf8"));
+  }
+  if (Object.keys(models).length > 0 || Object.keys(meta).length > 0) {
+    config.providers = { [providerID]: { ...meta, models } };
+  }
+} else if (process.env.MODEL_MISSING === "1") {
   const separator = process.env.MODEL_REF.indexOf("/");
   const providerID = process.env.MODEL_REF.slice(0, separator);
   const modelID = process.env.MODEL_REF.slice(separator + 1);
@@ -1020,6 +1112,7 @@ fs.writeFileSync(process.env.CONFIG_TMP, JSON.stringify(config, null, 2) + "\n")
 '
   if ! ARM_B="$([ "$ARM" = "b" ] && echo 1 || echo 0)" MODEL_REF="$PROVIDER/$MODEL" \
     MODEL_MISSING="$model_missing" MODEL_ENTRY_PATH="$model_entry_file" PROVIDER_ENTRY="$provider_entry" \
+    PROVIDER_META_PATH="${provider_meta_file:-}" \
     CONFIG_TMP="$config_tmp" HARNESS_DIR="$H" node -e "$config_generator" 2>/dev/null; then
     rm -f "$model_entry_file" "$config_tmp" "$config_path"
     echo "could not generate OpenCode config" >&2
@@ -1050,6 +1143,15 @@ fs.writeFileSync(process.env.CONFIG_TMP, JSON.stringify(config, null, 2) + "\n")
       echo "[$RUN_ID] Ark credential export failed" >&2
       return 2
     fi
+  elif provider_is_generic "$PROVIDER"; then
+    if ! "$H/model-guide/provider-credential.sh" seed "$PROVIDER"; then
+      echo "[$RUN_ID] provider credential export failed" >&2
+      return 2
+    fi
+    if ! "$H/model-guide/provider-credential.sh" export "$PROVIDER" > "$payload"; then
+      echo "[$RUN_ID] provider credential export failed" >&2
+      return 2
+    fi
   else
   if ! "$H/opencode-credential.sh" export > "$payload"; then
     echo "[$RUN_ID] Console credential export failed" >&2
@@ -1059,12 +1161,16 @@ fs.writeFileSync(process.env.CONFIG_TMP, JSON.stringify(config, null, 2) + "\n")
   chmod 600 "$payload"
   if ark_is_route "$PROVIDER" "$MODEL"; then
     mapfile -t scan_values < <("$H/model-guide/provider-credential.sh" scan-values "$ARK_PROVIDER")
+  elif provider_is_generic "$PROVIDER"; then
+    mapfile -t scan_values < <("$H/model-guide/provider-credential.sh" scan-values "$PROVIDER")
   else
     mapfile -t scan_values < <("$H/opencode-credential.sh" scan-values)
   fi
   if [ "${#scan_values[@]}" -eq 0 ]; then
     if ark_is_route "$PROVIDER" "$MODEL"; then
       echo "[$RUN_ID] Ark credential scan values are unavailable" >&2
+    elif provider_is_generic "$PROVIDER"; then
+      echo "[$RUN_ID] provider credential scan values are unavailable" >&2
     else
       echo "[$RUN_ID] Console credential scan values are unavailable" >&2
     fi
@@ -1196,6 +1302,8 @@ fs.writeFileSync(process.env.CONFIG_TMP, JSON.stringify(config, null, 2) + "\n")
     # the score gate marks it invalid (NFR-1).
     if ark_is_route "$PROVIDER" "$MODEL"; then
       CREDENTIAL_LEAK_REASON="Ark credential reached run output"
+    elif provider_is_generic "$PROVIDER"; then
+      CREDENTIAL_LEAK_REASON="provider credential reached run output"
     else
       CREDENTIAL_LEAK_REASON="Console credential reached run output"
     fi
@@ -1352,6 +1460,27 @@ else
   if ark_is_route "$PROVIDER" "$MODEL"; then
     if ! ark_quota_check; then
       write_invalid "Ark plan quota does not cover the run window"
+      exit 3
+    fi
+  elif provider_is_generic "$PROVIDER"; then
+    provider_probe="$("$H/model-guide/provider-credential.sh" probe "$PROVIDER" 2>/dev/null || true)"
+    if ! printf '%s' "$provider_probe" | AGENT_TIMEOUT="${AGENT_TIMEOUT:-3600}" node -e '
+let raw = "";
+process.stdin.setEncoding("utf8");
+process.stdin.on("data", (chunk) => { raw += chunk; });
+process.stdin.on("end", () => {
+  let doc;
+  try { doc = JSON.parse(raw); } catch { process.exit(3); }
+  if (!doc || doc.present !== true) process.exit(3);
+  if (typeof doc.expires === "number") {
+    const timeout = Number(process.env.AGENT_TIMEOUT);
+    const windowMs = ((Number.isFinite(timeout) ? timeout : 3600) + 900) * 1000;
+    if (doc.expires - Date.now() < windowMs) process.exit(3);
+  }
+  process.exit(0);
+});
+'; then
+      write_invalid "provider credential does not cover the run window"
       exit 3
     fi
   else

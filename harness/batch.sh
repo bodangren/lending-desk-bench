@@ -48,6 +48,27 @@ source "./opencode-host.sh"
 # shellcheck source=ark-provider.sh
 source "./ark-provider.sh"
 
+provider_is_generic() {
+  case "$1" in
+    minimax-cn-coding-plan|openkodo|kimi-code-plan-cn|openai) return 0 ;;
+  esac
+  return 1
+}
+
+model_is_minimax_m3() {
+  local normalized="${1,,}"
+  normalized="${normalized//_/-}"
+  [ "$normalized" = "minimax-m3" ] || [ "$normalized" = "minimaxm3" ]
+}
+
+claude_reset_open() {
+  BENCH_CLAUDE_CHECK_NOW="${BENCH_CLAUDE_CHECK_NOW:-}" node -e '
+const raw = process.env.BENCH_CLAUDE_CHECK_NOW;
+const now = raw ? Date.parse(raw) : Date.now();
+process.exit(Number.isFinite(now) && now >= Date.parse("2027-01-05T15:00:00+07:00") ? 0 : 1);
+'
+}
+
 # ---- OpenCode host isolation (spec D1, D6) -------------------------------------
 # This batch owns one OpenCode job folder. A batch of a daily or weekly job
 # uses the folder of that job and does not clean it up.
@@ -108,14 +129,40 @@ if [ -n "$_plan_prev" ]; then
 fi
 # The flag decides, not the value: an empty value is a fault, not "no pin".
 # Otherwise --model "" plans the whole work list (spec FR-7, fail closed).
+GENERIC_ROUTE=""
 if [ "$PIN_MODEL_SET" = "1" ]; then
-  if ark_is_ref "$PIN_MODEL" || [[ "$PIN_MODEL" =~ ^(opencode-go|opencode)/[a-z0-9][a-z0-9.-]*$ ]] \
+  if ark_is_ref "$PIN_MODEL" \
+    || [[ "$PIN_MODEL" =~ ^(opencode-go|opencode)/[a-z0-9][a-z0-9.-]*$ ]] \
+    || [[ "$PIN_MODEL" =~ ^(minimax-cn-coding-plan|openkodo|kimi-code-plan-cn|openai)/[A-Za-z0-9][A-Za-z0-9._:-]*$ ]] \
+    || [[ "$PIN_MODEL" =~ ^claude-agent/[A-Za-z0-9][A-Za-z0-9._:-]*$ ]] \
     || [[ "$PIN_MODEL" =~ ^[a-z0-9][a-z0-9.-]*$ ]]; then
     :
   else
     echo "--model must match ^[a-z0-9][a-z0-9.-]*\$, got: $PIN_MODEL" >&2
     exit 2
   fi
+fi
+if [ -n "$PIN_MODEL" ]; then
+  case "$PIN_MODEL" in
+    */*)
+      PIN_PROVIDER="${PIN_MODEL%%/*}"
+      PIN_BARE_MODEL="${PIN_MODEL#*/}"
+      ;;
+    *)
+      PIN_PROVIDER=""
+      PIN_BARE_MODEL="$PIN_MODEL"
+      ;;
+  esac
+  if model_is_minimax_m3 "$PIN_BARE_MODEL"; then
+    echo "--model MiniMax M3 is not allowed" >&2
+    exit 2
+  fi
+  if { [ "$PIN_PROVIDER" = "claude-agent" ] || [ "$PIN_PROVIDER" = "claude" ] \
+    || [[ "$PIN_BARE_MODEL" =~ [Cc][Ll][Aa][Uu][Dd][Ee] ]]; } && ! claude_reset_open; then
+    echo "--model Claude is not allowed before 2027-01-05T15:00:00+07:00" >&2
+    exit 2
+  fi
+  if provider_is_generic "$PIN_PROVIDER"; then GENERIC_ROUTE="$PIN_PROVIDER"; fi
 fi
 if [ "$PIN_PLAN_SET" = "1" ] && ! [[ "$PIN_PLAN" =~ ^[a-z0-9][a-z0-9.-]*$ ]]; then
   echo "--plan must match ^[a-z0-9][a-z0-9.-]*\$, got: $PIN_PLAN" >&2
@@ -410,6 +457,25 @@ esac
 
 if [ -n "$PIN_MODEL" ] && ark_is_ref "$PIN_MODEL"; then
   :
+elif [ -n "$GENERIC_ROUTE" ]; then
+  if [ -x "$PWD/model-guide/provider-credential.sh" ]; then
+    probe_out="$("$PWD/model-guide/provider-credential.sh" probe "$GENERIC_ROUTE" 2>/dev/null)" || probe_out=""
+    if ! printf '%s' "$probe_out" | node -e '
+let raw = "";
+process.stdin.setEncoding("utf8");
+process.stdin.on("data", (chunk) => { raw += chunk; });
+process.stdin.on("end", () => {
+  let doc;
+  try { doc = JSON.parse(raw); } catch { process.exit(3); }
+  if (!doc || doc.present !== true) process.exit(3);
+  if (typeof doc.expires === "number" && doc.expires <= Date.now()) process.exit(3);
+  process.exit(0);
+});
+'; then
+      echo "executor preflight failed: the $GENERIC_ROUTE credential is unavailable" >&2
+      exit 3
+    fi
+  fi
 else
 if ! "$PWD/opencode-credential.sh" preflight; then
   exit 3
@@ -477,9 +543,11 @@ process.exit(0);
     exit 3
   fi
 else
+if [ -z "$GENERIC_ROUTE" ]; then
 if ! "$PWD/opencode-credential.sh" seed; then
   echo "executor preflight failed: the Console credential seed failed" >&2
   exit 3
+fi
 fi
 for attempt in 1 2 3; do
   if MODELS_OUT="$(python3 -I "$PWD/model-api-refs.py" 2>/dev/null)"; then

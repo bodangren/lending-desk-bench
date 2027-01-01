@@ -23,7 +23,8 @@
 # BENCH_DAILY_NOTIFY_CMD, BENCH_DAILY_PM_CONFIG, BENCH_DAILY_CGROUP_FILE, and
 # BENCH_DAILY_NOTIFY_LIVE, BENCH_DAILY_ROUTES_CONFIG,
 # BENCH_DAILY_PLAN_STATUS_CMD, BENCH_DAILY_RA_QUOTA_BIN,
-# BENCH_DAILY_CHECK_NOW, and BENCH_DAILY_PLAN_MODE.
+# BENCH_DAILY_CHECK_NOW, BENCH_DAILY_PLAN_MODE, BENCH_DAILY_OPENCODE_CONFIG,
+# and BENCH_DAILY_PROVIDER_PROBE_CMD.
 # BENCH_DAILY_NOTIFY_CMD names an executable. The job
 # runs it with the notice line as its only argument. Without it, the real send
 # runs only in the timer unit (the cgroup file holds lending-desk-daily.service)
@@ -81,6 +82,7 @@ if [ "$DRY_RUN" = "1" ]; then SKIP_RC=0; fi
 # Phase 6, so the older tests stay byte-for-byte.
 LIST_MODE=0
 PLAN_MODE=0
+PLAN_NOW=""
 MODEL=""
 ROUTE=""
 PLAN=""
@@ -185,6 +187,7 @@ PUBLISH_DIR="$TMP_DIR/daily-publication"
 PUBLISH_DIFF="$TMP_DIR/daily-publish-diff-$$"
 PICK_OUT="$TMP_DIR/daily-pick-$$"
 PLAN_STATUS_FILE="$TMP_DIR/daily-plan-status-$$"
+PROVIDER_READINESS_FILE="$TMP_DIR/daily-provider-readiness-$$"
 RUNLIST_OUT="$TMP_DIR/daily-runlist-$$"
 CATALOG_TMP="$TMP_DIR/daily-catalog-$$"
 WATCH_TMP="$TMP_DIR/daily-watch-$$"
@@ -302,7 +305,7 @@ try {
 # so a signal stop sends its line too.
 daily_exit() {
   local rc=$?
-  rm -f "$PICK_OUT" "$PLAN_STATUS_FILE" "$RUNLIST_OUT" "$CATALOG_TMP" "$SERVED_TMP" "$MSG_FILE" "$RECORD_TMP" "$SELFCHECK_MARKER" "$PUBLISH_DIFF" 2>/dev/null
+  rm -f "$PICK_OUT" "$PLAN_STATUS_FILE" "$PROVIDER_READINESS_FILE" "$RUNLIST_OUT" "$CATALOG_TMP" "$SERVED_TMP" "$MSG_FILE" "$RECORD_TMP" "$SELFCHECK_MARKER" "$PUBLISH_DIFF" 2>/dev/null
 rm -rf "$PUBLISH_SCAN"
   publication_worktree_remove
   opencode_host_cleanup
@@ -813,7 +816,7 @@ fi
 # selector seam without a plan seam keep the older selector contract.
 ROUTES_CONFIG="${BENCH_DAILY_ROUTES_CONFIG:-$HOME/.config/ra-quota/routes.json}"
 PLAN_FAKE=0
-if [ -n "${BENCH_DAILY_SELECT:-}" ] || [ -n "${VITEST:-}" ]; then
+if [ -n "${BENCH_DAILY_SELECT:-}" ] || [ -n "${VITEST:-}" ] || [ -n "${BENCH_DAILY_QUOTA_CMD:-}" ]; then
   if [ -z "${BENCH_DAILY_PLAN_STATUS_CMD:-}" ] && [ -z "${BENCH_DAILY_ROUTES_CONFIG:-}" ] \
     && [ "${BENCH_DAILY_PLAN_MODE:-}" != "1" ]; then
     PLAN_FAKE=1
@@ -864,6 +867,19 @@ try {
     exit 1
   fi
   PLAN_MODE=1
+  PLAN_NOW="${BENCH_DAILY_CHECK_NOW:-$(date -Is)}"
+  READINESS_ARGS=(--routes "$ROUTES_CONFIG" --now "$PLAN_NOW")
+  if [ -n "${BENCH_DAILY_OPENCODE_CONFIG:-}" ]; then
+    READINESS_ARGS+=(--opencode-config "$BENCH_DAILY_OPENCODE_CONFIG")
+  fi
+  if [ -n "${BENCH_DAILY_PROVIDER_PROBE_CMD:-}" ]; then
+    READINESS_ARGS+=(--probe-cmd "$BENCH_DAILY_PROVIDER_PROBE_CMD")
+  fi
+  if ! "$H/node_modules/.bin/tsx" "$H/provider-readiness.ts" "${READINESS_ARGS[@]}" > "$PROVIDER_READINESS_FILE"; then
+    daily_fail "plan status: the provider readiness probe failed"
+    echo "DAILY END $(date -Is)"
+    exit 1
+  fi
 fi
 
 # ---- Selection -----------------------------------------------------------------
@@ -878,7 +894,7 @@ select_model() {
   if [ -n "$EXCLUDED" ]; then pick_args+=(--exclude "$EXCLUDED"); fi
   if [ "$PLAN_MODE" -eq 1 ]; then
     pick_args+=(--routes "$ROUTES_CONFIG" --quota "$PLAN_STATUS_FILE"
-      --now "${BENCH_DAILY_CHECK_NOW:-$(date -Is)}")
+      --providers "$PROVIDER_READINESS_FILE" --now "${PLAN_NOW:-${BENCH_DAILY_CHECK_NOW:-$(date -Is)}}")
     if [ -n "$SKIP_PLANS" ]; then pick_args+=(--skip-plan "$SKIP_PLANS"); fi
     if [ -n "$EXCLUDED_ROUTES" ]; then pick_args+=(--exclude-route "$EXCLUDED_ROUTES"); fi
   fi
@@ -887,6 +903,22 @@ select_model() {
   else
     "$H/node_modules/.bin/tsx" "$H/daily-pick.ts" "${pick_args[@]}" > "$PICK_OUT" || SELECT_RC=$?
   fi
+}
+
+# Report the routes whose provider is unavailable, with the concrete reason.
+print_unavailable() {
+  [ "$PLAN_MODE" -eq 1 ] || return 0
+  [ -s "$PICK_OUT" ] || return 0
+  node -e '
+const fs = require("node:fs");
+try {
+  const pick = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
+  for (const row of Array.isArray(pick.unavailable) ? pick.unavailable : []) {
+    if (!row || typeof row.route !== "string" || typeof row.reason !== "string") continue;
+    process.stdout.write("DAILY UNAVAILABLE route=" + row.route + " reason=" + row.reason + "\n");
+  }
+} catch {}
+' "$PICK_OUT" 2>/dev/null || true
 }
 
 # ---- Go quota guard (D12) -------------------------------------------------------
@@ -1107,6 +1139,7 @@ while :; do
   PLAN=""
   PICK_REASON=""
   select_model
+  print_unavailable
   SKIP_DAY=0
   if [ "$SELECT_RC" -eq 3 ]; then
     no_model_end

@@ -200,7 +200,7 @@ function fixture(): Fixture {
   const lock = join(root, "daily.lock");
   const queue = join(root, "selector-queue.txt");
   const meminfo = join(root, "meminfo");
-  for (const dir of [join(repo, "harness"), home, bin, runs, days]) mkdirSync(dir, { recursive: true });
+  for (const dir of [join(repo, "harness", "model-guide"), home, bin, runs, days]) mkdirSync(dir, { recursive: true });
 
   // The D26 pick list: every model is on the list (requests over the minimum).
   writeFileSync(pricing, JSON.stringify({
@@ -222,7 +222,9 @@ function fixture(): Fixture {
   const cronSource = readFileSync(join(HARNESS, "cron-daily.sh"), "utf8")
     .replaceAll("/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh", join(root, "missing-real-heavy.sh"));
   writeFileSync(join(repo, "harness/cron-daily.sh"), cronSource, { mode: 0o755 });
-  copyFileSync(join(HARNESS, "opencode-host.sh"), join(repo, "harness/opencode-host.sh"));
+  for (const name of ["opencode-host.sh", "ark-provider.sh", "model-guide/leak-check.ts", "check-kept.py", "keep_published.py", "watch-catalog.py"])
+    copyFileSync(join(HARNESS, name), join(repo, "harness", name));
+  writeFileSync(join(repo, "harness/export-evidence.py"), "import sys\nsys.exit(0)\n");
   for (const name of ["daily-pick.ts", "go-cost.ts", "candidate-contract.ts", "package.json", "toolchain.sh"])
     symlinkSync(join(HARNESS, name), join(repo, "harness", name));
   symlinkSync(join(HARNESS, "node_modules"), join(repo, "harness/node_modules"));

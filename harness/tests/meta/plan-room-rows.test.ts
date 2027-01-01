@@ -36,6 +36,52 @@ describe("plan routes in batch and exporters", () => {
     expect(bad.stderr).toContain("--model must match");
   }, 150_000);
 
+  it("batch dry-run accepts the planned provider routes and rejects MiniMax M3 and Claude before the reset", () => {
+    const env = {
+      ...process.env,
+      PATH: process.env.PATH ?? "/usr/bin:/bin",
+      HOME: tmpdir(),
+      TSX_DISABLE_CACHE: "1",
+    };
+    for (const [route, plan] of [
+      ["minimax-cn-coding-plan/MiniMax-M3.1-Flash", "minimax-cn-coding-plan"],
+      ["openkodo/muse-ember-1.1", "openkodo"],
+      ["kimi-code-plan-cn/k3.2-flash", "kimi-for-coding"],
+      ["openai/gpt-6.2-sol", "codex"],
+    ]) {
+      const ok = spawnSync("bash", [
+        join(HARNESS, "batch.sh"), "--dry-run",
+        "--model", route,
+        "--plan", plan,
+      ], { cwd: HARNESS, env, encoding: "utf8", timeout: 120_000 });
+      expect(ok.status, `${route}\n${ok.stdout}\n${ok.stderr}`).toBe(0);
+      expect(ok.stdout).toContain("DRY-RUN START");
+      expect(ok.stdout).toContain(route);
+      expect(ok.stdout).toContain(plan);
+    }
+    for (const route of [
+      "minimax-cn-coding-plan/MiniMax-M3",
+      "minimax-cn-coding-plan/minimax_m3",
+      "claude-agent/sonnet",
+    ]) {
+      const bad = spawnSync("bash", [
+        join(HARNESS, "batch.sh"), "--dry-run",
+        "--model", route,
+      ], { cwd: HARNESS, env, encoding: "utf8", timeout: 120_000 });
+      expect(bad.status, `${route}\n${bad.stdout}\n${bad.stderr}`).toBe(2);
+    }
+    const future = spawnSync("bash", [
+      join(HARNESS, "batch.sh"), "--dry-run",
+      "--model", "claude-agent/sonnet",
+    ], {
+      cwd: HARNESS,
+      env: { ...env, BENCH_CLAUDE_CHECK_NOW: "2027-01-05T15:00:00+07:00" },
+      encoding: "utf8",
+      timeout: 120_000,
+    });
+    expect(future.status, `${future.stdout}\n${future.stderr}`).toBe(0);
+  }, 150_000);
+
   it("the evidence exporter names the plan on a plan row and leaves Go row keys unchanged", () => {
     const root = mkdtempSync(join(tmpdir(), "plan-evidence-"));
     roots.push(root);

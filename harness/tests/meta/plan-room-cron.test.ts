@@ -86,6 +86,8 @@ type CronFixture = {
   served: string;
   routes: string;
   quota: string;
+  opencodeConfig: string;
+  probe: string;
   batch: string;
   batchLog: string;
   notifySink: string;
@@ -125,7 +127,7 @@ function makeCronFixture(): CronFixture {
 
   for (const name of ["cron-daily.sh", "opencode-host.sh", "ark-provider.sh", "model-guide/leak-check.ts", "check-kept.py", "keep_published.py"])
     copyFileSync(join(HARNESS, name), join(repo, "harness", name));
-  for (const name of ["daily-pick.ts", "go-cost.ts", "candidate-contract.ts", "package.json", "toolchain.sh", "go-catalog.ts"])
+  for (const name of ["daily-pick.ts", "provider-readiness.ts", "provider-capabilities.ts", "go-cost.ts", "candidate-contract.ts", "package.json", "toolchain.sh", "go-catalog.ts"])
     symlinkSync(join(HARNESS, name), join(repo, "harness", name));
   symlinkSync(join(HARNESS, "node_modules"), join(repo, "harness/node_modules"));
   script(join(repo, "harness/watch-catalog.py"), WATCH_STUB);
@@ -195,9 +197,30 @@ function makeCronFixture(): CronFixture {
   git(["commit", "-q", "-m", "initial"], repo, home);
   git(["push", "-q", "origin", "main"], repo, home);
 
+  const opencodeConfig = join(root, "opencode.json");
+  writeFileSync(opencodeConfig, JSON.stringify({
+    providers: {
+      openkodo: {
+        package: "@opencode/ai/providers/openai-compatible",
+        settings: { baseURL: "https://api.openkodo.ai/v1", apiKey: "NOT-A-REAL-KEY" },
+        discovery: { format: "openrouter" },
+      },
+      "kimi-code-plan-cn": { settings: { apiKey: "NOT-A-REAL-KEY" } },
+    },
+  }));
+  const probe = join(root, "provider-probe.cjs");
+  script(probe, `#!/usr/bin/env node
+const provider = process.argv[2];
+const ready = new Set(["minimax-cn-coding-plan", "openai"]);
+process.stdout.write(JSON.stringify(ready.has(provider)
+  ? { provider, present: true, type: provider === "openai" ? "oauth" : "key", expires: 4102444800000 }
+  : { provider, present: false, reason: "missing-entry" }) + "\\n");
+`);
+
   return {
     root, repo, origin, home, runs, days, pricing, catalog, served, routes, quota,
-    batch, batchLog, notifySink: sink, meminfo, initial: git(["rev-parse", "HEAD"], repo, home),
+    opencodeConfig, probe, batch, batchLog, notifySink: sink, meminfo,
+    initial: git(["rev-parse", "HEAD"], repo, home),
   };
 }
 
@@ -212,6 +235,8 @@ function runCron(f: CronFixture, opts: { args?: string[]; env?: Record<string, s
     BENCH_DAILY_PUBLISH: "1", BENCH_DAILY_LOCK: join(f.root, "plan.lock"),
     BENCH_DAILY_NOTIFY_CMD: join(f.root, "notify.sh"),
     BENCH_DAILY_ROUTES_CONFIG: f.routes,
+    BENCH_DAILY_OPENCODE_CONFIG: f.opencodeConfig,
+    BENCH_DAILY_PROVIDER_PROBE_CMD: f.probe,
     BENCH_DAILY_PLAN_STATUS_CMD: join(f.root, "plan-status.sh"),
     BENCH_DAILY_QUOTA_CMD: join(f.root, "quota.cjs"),
     BENCH_DAILY_CHECK_NOW: "2027-01-01T09:00:00+07:00",
@@ -273,6 +298,63 @@ describe("cron daily plan room", () => {
     expect(batchCalls(f)).toEqual([]);
     const record = JSON.parse(readFileSync(join(f.days, `${DATE}.json`), "utf8")) as Record<string, unknown>;
     expect(record.reason).toBe("no plan has room");
+  }, 120_000);
+
+  it("runs the next route on another plan when the Go plan waits and that plan credential is ready", () => {
+    const f = makeCronFixture();
+    writeFileSync(f.routes, JSON.stringify({
+      allowedRoutes: [
+        "opencode-go/go-model-a",
+        "opencode/mimo-v2.6-flash-free",
+        "minimax-cn-coding-plan/MiniMax-M3",
+        "minimax-cn-coding-plan/MiniMax-M3.1-Flash",
+        "openkodo/muse-ember-1.1",
+        "kimi-code-plan-cn/k3.2-flash",
+        "openai/gpt-6.2-sol",
+      ],
+      routeToPlan: {
+        "opencode-go/": "opencode-go",
+        "opencode/mimo-v2.6-flash-free": "opencode-free-mimo",
+        "minimax-cn-coding-plan/": "minimax-cn-coding-plan",
+        "openkodo/": "openkodo",
+        "kimi-code-plan-cn/": "kimi-for-coding",
+        "openai/": "codex",
+      },
+      planSources: {
+        "opencode-go": "quota",
+        "opencode-free-mimo": "free",
+        "minimax-cn-coding-plan": "quota",
+        "openkodo": "openkodo-usage",
+        "kimi-for-coding": "quota",
+        "codex": "quota",
+      },
+      rules: { "opencode-go": { thresholds: { "5h": 95, weekly: 100 } }, default: { thresholds: { "5h": 70 } } },
+    }));
+    writeFileSync(f.quota, JSON.stringify({
+      "opencode-go": { state: "GO", windows: { "5h": { percent: 1 }, weekly: { percent: 10 } } },
+      "opencode-free-mimo": { state: "WAIT", reason: "weekly pace" },
+      "minimax-cn-coding-plan": { state: "GO", windows: { "5h": { percent: 1 }, weekly: { percent: 10 } } },
+      "openkodo": { state: "GO" },
+      "kimi-for-coding": { state: "GO" },
+      "codex": { state: "GO" },
+    }));
+    const r = runCron(f, { env: { BENCH_DAILY_MAX_MODELS: "1" } });
+    expect(r.status, `${r.stdout}\n${r.stderr}`).toBe(0);
+    expect(lines(r, "DAILY PLAN wait")).toEqual(["DAILY PLAN wait plan=opencode-go reason=go-guard"]);
+    const calls = batchCalls(f);
+    expect(calls.map((call) => `${call.track}:${call.model}:${call.plan}`)).toEqual([
+      "build:minimax-cn-coding-plan/MiniMax-M3.1-Flash:minimax-cn-coding-plan",
+      "bugfix:minimax-cn-coding-plan/MiniMax-M3.1-Flash:minimax-cn-coding-plan",
+      "tests:minimax-cn-coding-plan/MiniMax-M3.1-Flash:minimax-cn-coding-plan",
+      "change:minimax-cn-coding-plan/MiniMax-M3.1-Flash:minimax-cn-coding-plan",
+    ]);
+    expect(lines(r, "DAILY PUSH ").length).toBe(1);
+    const record = JSON.parse(readFileSync(join(f.days, `${DATE}.json`), "utf8")) as Record<string, unknown>;
+    expect(record.model).toBe("MiniMax-M3.1-Flash");
+    expect(record.route).toBe("minimax-cn-coding-plan/MiniMax-M3.1-Flash");
+    expect(record.plan).toBe("minimax-cn-coding-plan");
+    const subject = git(["log", "-1", "--format=%s", "origin"], f.repo, f.home);
+    expect(subject).toMatch(/^Publish daily 2027-01-01 plan results: MiniMax-M3.1-Flash on minimax-cn-coding-plan \(widen\)\.$/);
   }, 120_000);
 
   it("skips with nothing due only when nothing is due", () => {

@@ -35,6 +35,10 @@ import { fileURLToPath } from "node:url";
 import { loadPricing, resolveGoModelId, type GoPricing } from "./go-cost.js";
 import { readPublicCatalogFile } from "./go-catalog.js";
 import { BENCH_TRACKS } from "./candidate-contract.js";
+import {
+  ARK_PROVIDER, ARK_ROUTE, CLAUDE_RESET_MS, MODEL_RE, isBannedMiniMaxM3, isClaudeModel,
+  isGenericProvider, isSupportedRouteProvider,
+} from "./provider-capabilities.js";
 
 const REPO = resolve(fileURLToPath(import.meta.url), "../..");
 const DEFAULT_RUNS = join(REPO, "runs");
@@ -87,7 +91,8 @@ function parseArgs(argv: string[]): Args {
     if (arg === "--public-catalog" || arg === "--served" || arg === "--date" || arg === "--runs-root"
       || arg === "--pricing" || arg === "--day-dir" || arg === "--day-runs" || arg === "--week"
       || arg === "--board" || arg === "--exclude" || arg === "--routes" || arg === "--quota"
-      || arg === "--skip-plan" || arg === "--exclude-route" || arg === "--now") {
+      || arg === "--skip-plan" || arg === "--exclude-route" || arg === "--now"
+      || arg === "--providers") {
       pending = arg.slice(2).replaceAll("-", "_");
       continue;
     }
@@ -419,9 +424,8 @@ function runList(args: Args): never {
   process.exit(0);
 }
 
-const ARK_ROUTE = "volcengine-agent-plan/glm-5.3-flash";
-const CLAUDE_RESET_MS = Date.parse("2027-01-05T15:00:00+07:00");
-const BATCH_MODEL_RE = /^[a-z0-9][a-z0-9.-]*$/;
+type ProviderState = { ok: boolean; reason: string };
+type Readiness = Map<string, ProviderState>;
 
 type PlanRouteConfig = {
   allowedRoutes: string[];
@@ -434,6 +438,7 @@ type PlanInput = {
   status: Record<string, unknown>;
   skipPlans: Set<string>;
   excludeRoutes: Set<string>;
+  readiness: Readiness;
 };
 
 type PlanCtx = {
@@ -489,23 +494,40 @@ function planInfo(plan: string, config: PlanRouteConfig): { source: string; cano
   return { source, canonical };
 }
 
-function isBannedMiniMaxM3(model: string): boolean {
-  const normalized = model.toLowerCase().replaceAll("_", "-");
-  return normalized === "minimax-m3" || normalized === "minimaxm3";
+function loadReadiness(value: string | undefined): Readiness {
+  const map: Readiness = new Map();
+  if (value === undefined || value === "") return map;
+  if (!existsSync(value)) fault(`the providers file ${value} is missing`);
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(readFileSync(value, "utf8"));
+  } catch {
+    fault(`the providers file ${value} is not JSON`);
+  }
+  if (!isRecord(parsed)) fault("the providers file must be a JSON object");
+  const root = isRecord(parsed.providers) ? parsed.providers : parsed;
+  if (!isRecord(root)) fault("the providers file must hold a providers object");
+  for (const [key, entry] of Object.entries(root)) {
+    if (!isRecord(entry)) continue;
+    const state = typeof entry.state === "string" ? entry.state : typeof entry.status === "string" ? entry.status : "";
+    const ok = entry.ok === true || entry.ready === true || state === "ready" || state === "available" || state === "ok";
+    const reason = ok ? "" : typeof entry.reason === "string" && entry.reason !== ""
+      ? entry.reason : state !== "" ? state : "unavailable-provider";
+    map.set(key, { ok, reason });
+  }
+  return map;
 }
 
-function isClaudeModel(model: string): boolean {
-  return /claude/i.test(model);
+function readinessFor(route: string, provider: string, input: PlanInput): ProviderState | null {
+  return input.readiness.get(routeKey(route)) ?? input.readiness.get(provider) ?? null;
 }
 
-function executorSkipReason(route: string, provider: string): string | null {
+function executorSkipReason(route: string, provider: string, input: PlanInput): string | null {
+  const status = readinessFor(route, provider, input);
+  if (status !== null && !status.ok) return status.reason;
   if (provider === "opencode-go" || provider === "opencode") return null;
-  if (provider === "volcengine-agent-plan") return route === ARK_ROUTE ? null : "unsupported-provider";
-  if (provider === "minimax-cn-coding-plan") return "missing-provider-config";
-  if (provider === "openkodo") return "missing-credential";
-  if (provider === "kimi-code-plan-cn") return "missing-credential";
-  if (provider === "openai") return "credential-expired";
-  if (provider === "opendesign") return "missing-credential";
+  if (provider === ARK_PROVIDER) return route === ARK_ROUTE ? null : "unsupported-provider";
+  if (isGenericProvider(provider)) return null;
   return "unsupported-provider";
 }
 
@@ -549,12 +571,19 @@ function loadPlanInput(args: Args): { input: PlanInput; nowMs: number } | null {
       status: rawStatus,
       skipPlans: splitList(args.skip_plan),
       excludeRoutes: new Set([...splitList(args.exclude_route)].map((route) => routeKey(route))),
+      readiness: loadReadiness(args.providers),
     },
     nowMs: Date.parse(now),
   };
 }
 
-function planVerdict(route: string, ctx: PlanCtx, allowTested = false): PlanVerdict {
+type VerdictOptions = { allowTested?: boolean; allowThisWeek?: boolean };
+
+function claudePlanName(plan: string | null): boolean {
+  return plan !== null && /^claude(?:-|$)/.test(plan);
+}
+
+function planVerdict(route: string, ctx: PlanCtx, options: VerdictOptions = {}): PlanVerdict {
   const base = routeKey(route);
   const parts = splitRoute(base);
   const fallbackPlan = parts === null ? "" : routePlan(base, ctx.input.config) ?? "";
@@ -567,15 +596,16 @@ function planVerdict(route: string, ctx: PlanCtx, allowTested = false): PlanVerd
   const info = plan === null ? null : planInfo(plan, ctx.input.config);
   const canonical = info?.canonical ?? plan ?? "";
   const source = info?.source ?? "";
-  const claudePlan = plan !== null && /^claude(?:-|$)/.test(plan);
-  if ((isClaudeModel(model) || claudePlan) && !(Number.isFinite(ctx.nowMs) && ctx.nowMs >= CLAUDE_RESET_MS)) {
+  const claudePlan = claudePlanName(plan);
+  const claudeProvider = provider === "claude-agent" || /^claude(?:-|$)/.test(provider);
+  if ((isClaudeModel(model) || claudePlan || claudeProvider) && !(Number.isFinite(ctx.nowMs) && ctx.nowMs >= CLAUDE_RESET_MS)) {
     return { ok: false, reason: "claude-reset", plan: plan ?? "", canonical, source };
   }
   if (plan === null) return { ok: false, reason: "no-plan", plan: "", canonical: "", source: "" };
   if (info === null) return { ok: false, reason: "no-plan-source", plan, canonical, source: "" };
-  const executorReason = executorSkipReason(base, provider);
+  if (!MODEL_RE.test(model)) return { ok: false, reason: "bad-model", plan, canonical, source };
+  const executorReason = executorSkipReason(base, provider, ctx.input);
   if (executorReason !== null) return { ok: false, reason: executorReason, plan, canonical, source };
-  if (!BATCH_MODEL_RE.test(model)) return { ok: false, reason: "bad-model", plan, canonical, source };
   if (provider === "opencode" && source !== "free") {
     return { ok: false, reason: "unsupported-plan", plan, canonical, source };
   }
@@ -599,10 +629,10 @@ function planVerdict(route: string, ctx: PlanCtx, allowTested = false): PlanVerd
   if (ctx.input.excludeRoutes.has(base) || ctx.excluded.has(model)) {
     return { ok: false, reason: "excluded", plan, canonical, source };
   }
-  if (ctx.weeksRoute.get(base)?.has(ctx.week)) {
+  if (!options.allowThisWeek && ctx.weeksRoute.get(base)?.has(ctx.week)) {
     return { ok: false, reason: "this-week", plan, canonical, source };
   }
-  if (!allowTested && (ctx.board?.routes.has(base) || ctx.runsByRoute.has(base))) {
+  if (!options.allowTested && (ctx.board?.routes.has(base) || ctx.runsByRoute.has(base))) {
     return { ok: false, reason: "tested", plan, canonical, source };
   }
   return { ok: true, reason: "ok", plan, canonical, source };
@@ -611,17 +641,24 @@ function planVerdict(route: string, ctx: PlanCtx, allowTested = false): PlanVerd
 type WidenRow = { route: string; model: string; plan: string; decision: "pick" | "skip"; reason?: string };
 type PlanPick = { route: string; model: string; plan: string; source: string };
 
-function routeDue(route: string, ctx: PlanCtx): boolean {
+type UnavailableRow = { route: string; model: string; plan: string; reason: string };
+
+function routeEligible(route: string, ctx: PlanCtx, checkReadiness: boolean): boolean {
   const base = routeKey(route);
   const parts = splitRoute(base);
   if (parts === null) return false;
   const { provider, model } = parts;
-  if (!BATCH_MODEL_RE.test(model)) return false;
-  if (executorSkipReason(base, provider) !== null) return false;
+  if (!MODEL_RE.test(model)) return false;
+  if (isBannedMiniMaxM3(model)) return false;
+  const plan = routePlan(base, ctx.input.config);
+  const claudeProvider = provider === "claude-agent" || /^claude(?:-|$)/.test(provider);
+  if ((isClaudeModel(model) || claudePlanName(plan) || claudeProvider)
+    && !(Number.isFinite(ctx.nowMs) && ctx.nowMs >= CLAUDE_RESET_MS)) return false;
+  if (!isSupportedRouteProvider(base)) return false;
+  if (checkReadiness && executorSkipReason(base, provider, ctx.input) !== null) return false;
   if (ctx.board?.routes.has(base) || ctx.runsByRoute.has(base)) return false;
   if (ctx.input.excludeRoutes.has(base) || ctx.excluded.has(model)) return false;
   if (ctx.weeksRoute.get(base)?.has(ctx.week)) return false;
-  const plan = routePlan(base, ctx.input.config);
   if (plan === null) return false;
   const info = planInfo(plan, ctx.input.config);
   if (info === null) return false;
@@ -630,26 +667,38 @@ function routeDue(route: string, ctx: PlanCtx): boolean {
     if (!ctx.live.has(model) || !ctx.served.has(base) || !ctx.publicPriced(model)) return false;
   } else if (provider === "opencode") {
     if (!ctx.served.has(base)) return false;
-  } else {
-    return false;
   }
   return true;
 }
 
-function widenCandidates(ctx: PlanCtx): { rows: WidenRow[]; pick: PlanPick | null; due: boolean } {
+function routeDue(route: string, ctx: PlanCtx): boolean {
+  return routeEligible(route, ctx, true);
+}
+
+function widenCandidates(ctx: PlanCtx): {
+  rows: WidenRow[]; pick: PlanPick | null; due: boolean; unavailable: UnavailableRow[];
+} {
   const routes: string[] = [];
   for (const raw of ctx.input.config.allowedRoutes) {
     const route = routeKey(raw);
     if (route !== "" && !routes.includes(route)) routes.push(route);
   }
   const rows: WidenRow[] = [];
+  const unavailable: UnavailableRow[] = [];
   let pick: PlanPick | null = null;
   let due = false;
   for (const route of routes) {
     const parts = splitRoute(route);
     const model = parts?.model ?? "";
+    const provider = parts?.provider ?? "";
     const plan = planForRouteOrEmpty(route, ctx.input.config);
     if (routeDue(route, ctx)) due = true;
+    if (routeEligible(route, ctx, false)) {
+      const status = readinessFor(route, provider, ctx.input);
+      const readyReason = status !== null && !status.ok ? status.reason
+        : executorSkipReason(route, provider, ctx.input);
+      if (readyReason !== null) unavailable.push({ route, model, plan, reason: readyReason });
+    }
     const verdict = planVerdict(route, ctx);
     if (verdict.ok) {
       if (pick === null) pick = { route, model, plan: verdict.plan, source: verdict.source };
@@ -658,7 +707,7 @@ function widenCandidates(ctx: PlanCtx): { rows: WidenRow[]; pick: PlanPick | nul
       rows.push({ route, model, plan, decision: "skip", reason: verdict.reason });
     }
   }
-  return { rows, pick, due };
+  return { rows, pick, due, unavailable };
 }
 
 function planForRouteOrEmpty(route: string, config: PlanRouteConfig): string {
@@ -670,7 +719,7 @@ function oldestPlanEntry(ctx: PlanCtx, provider: string): { model: string; route
   const rows: Array<{ model: string; route: string; date: string }> = [];
   for (const [id, entry] of ctx.board.entries) {
     const route = routeKey(entry.route ?? `${provider}/${id}`);
-    const verdict = planVerdict(route, ctx, true);
+    const verdict = planVerdict(route, ctx, { allowTested: true });
     if (!verdict.ok) continue;
     let date = ctx.lastRoute.get(route) ?? "0000-00-00";
     for (const [runId, published] of entry.runs) {
@@ -752,18 +801,10 @@ function selection(args: Args): never {
   const records = loadDayRecords(dayDir);
   const today = records.find((record) => record.date === date);
   // D26: the selector resumes from the day record only when the exclude list
-  // is empty. A day record with a non-empty exclude list gives a new choice.
-  // A saved pick resumes only while its plan has room. Else the day takes another plan.
-  const hasRoom = (record: DayRecord): boolean => {
-    if (planLoaded === null) return true;
-    const { config, status, skipPlans } = planLoaded.input;
-    const plan = record.plan ?? routePlan(record.route ?? `opencode-go/${record.model}`, config);
-    if (plan === null) return false;
-    const canonical = planInfo(plan, config)?.canonical ?? plan;
-    const entry = status[plan] ?? status[canonical];
-    return isRecord(entry) && entry.state === "GO" && !skipPlans.has(plan) && !skipPlans.has(canonical);
-  };
-  if (today && excluded.size === 0 && hasRoom(today)) {
+  // is empty. It resumes only while every pick restriction still passes: the
+  // plan has room, the model is not banned, the Claude gate is open, and the
+  // executor and credential are available. Else the day takes another plan.
+  if (today && excluded.size === 0 && planLoaded === null) {
     const resume: Record<string, unknown> = { schema: 1, date, week, model: today.model, reason: "resume" };
     if (today.route !== undefined) resume.route = today.route;
     if (today.plan !== undefined) resume.plan = today.plan;
@@ -795,6 +836,22 @@ function selection(args: Args): never {
     lastRoute,
     nowMs: planLoaded.nowMs,
   };
+
+  if (today && excluded.size === 0 && planCtx !== null && today.model) {
+    const route = today.route ?? `${provider}/${today.model}`;
+    const verdict = route.includes("/")
+      ? planVerdict(route, planCtx, { allowTested: true, allowThisWeek: true })
+      : { ok: false, reason: "bad-route", plan: "", canonical: "", source: "" };
+    if (verdict.ok) {
+      const resume: Record<string, unknown> = { schema: 1, date, week, model: today.model, reason: "resume" };
+      resume.route = today.route ?? routeKey(route);
+      resume.plan = today.plan ?? verdict.plan;
+      console.log(JSON.stringify(resume));
+      console.error(`DAILY_PICK date=${date} model=${today.model} reason=resume`
+        + ` route=${String(resume.route)} plan=${String(resume.plan)}`);
+      process.exit(0);
+    }
+  }
 
   // A served model matches an exact line <provider>/<id>; a substring is a
   // defect (case 6.1.11). The excluded lists sort in byte order.
@@ -943,7 +1000,7 @@ function selection(args: Args): never {
   ]);
   const widen = planCtx !== null && pick === null
     ? widenCandidates(planCtx)
-    : { rows: [] as WidenRow[], pick: null as PlanPick | null, due: false };
+    : { rows: [] as WidenRow[], pick: null as PlanPick | null, due: false, unavailable: [] as UnavailableRow[] };
   const widenPick = widen.pick;
   const retest = planCtx !== null
     ? pick === null && widenPick === null ? oldestPlanEntry(planCtx, provider) : null
@@ -954,7 +1011,7 @@ function selection(args: Args): never {
     : widenPick?.route ?? retest?.route ?? null;
   let plan: string | null = widenPick?.plan ?? null;
   if (plan === null && planCtx !== null && route !== null) {
-    const verdict = planVerdict(route, planCtx, true);
+    const verdict = planVerdict(route, planCtx, { allowTested: true });
     plan = verdict.plan === "" ? null : verdict.plan;
   }
   const reason = pick !== null
@@ -985,6 +1042,7 @@ function selection(args: Args): never {
     if (route !== null) output.route = route;
     if (plan !== null) output.plan = plan;
     output.widen = widen.rows;
+    output.unavailable = widen.unavailable;
     if (selected === null) {
       const due = widen.due || eligibleBeforePlan.length > 0;
       output.plan_reason = due ? "no-plan-room" : "nothing-due";

@@ -22,6 +22,7 @@ type PlanFixture = {
   board: string;
   routes: string;
   quota: string;
+  providers: string;
 };
 
 const roots: string[] = [];
@@ -162,7 +163,10 @@ function makeFixture(opts: {
     "claude": { state: "WAIT", windows: { "7d": { percent: 74 } }, reason: "7d 74% >= pace" },
   }));
 
-  return { root, home, runs, days, catalog, served, pricing, board, routes, quota };
+  const providers = join(root, "providers.json");
+  writeFileSync(providers, JSON.stringify({ schema: 1, providers: {} }));
+
+  return { root, home, runs, days, catalog, served, pricing, board, routes, quota, providers };
 }
 
 function runPick(f: PlanFixture, extra: string[] = []) {
@@ -201,7 +205,16 @@ type PlanOutput = {
   plan?: string;
   plan_reason?: string;
   widen?: Array<{ route: string; model: string; plan?: string; decision: string; reason?: string }>;
+  unavailable?: Array<{ route: string; model?: string; plan?: string; reason: string }>;
 };
+
+function setProviders(f: PlanFixture, providers: Record<string, { state: string; reason?: string }>) {
+  writeFileSync(f.providers, JSON.stringify({ schema: 1, providers }));
+}
+
+function withProviders(extra: string[], f: PlanFixture): string[] {
+  return ["--providers", f.providers, ...extra];
+}
 
 function pick(f: PlanFixture, extra: string[] = []) {
   const result = runPick(f, extra);
@@ -278,7 +291,13 @@ describe("plan-aware daily pick", () => {
         "codex": { state: "GO" },
       },
     });
-    const result = runPick(f, ["--skip-plan", "opencode-go"]);
+    setProviders(f, {
+      "minimax-cn-coding-plan": { state: "unavailable", reason: "missing-provider-config" },
+      "openkodo": { state: "unavailable", reason: "missing-credential" },
+      "kimi-code-plan-cn": { state: "unavailable", reason: "missing-provider-config" },
+      "openai": { state: "unavailable", reason: "credential-expired" },
+    });
+    const result = runPick(f, withProviders(["--skip-plan", "opencode-go"], f));
     expect(result.status).toBe(3);
     const out = JSON.parse(result.stdout) as PlanOutput;
     expect(out.model).toBeNull();
@@ -288,8 +307,12 @@ describe("plan-aware daily pick", () => {
     expect(reason("minimax-cn-coding-plan/MiniMax-M4")).toBe("missing-provider-config");
     expect(reason("minimax-cn-coding-plan/MiniMax-M3")).toBe("minimax-m3-banned");
     expect(reason("openkodo/muse-ember-1.1")).toBe("missing-credential");
-    expect(reason("kimi-code-plan-cn/k3.2-flash")).toBe("missing-credential");
+    expect(reason("kimi-code-plan-cn/k3.2-flash")).toBe("missing-provider-config");
     expect(reason("openai/gpt-6-luna")).toBe("credential-expired");
+    const unavailable = (route: string) => out.unavailable?.find((row) => row.route === route)?.reason;
+    expect(unavailable("openkodo/muse-ember-1.1")).toBe("missing-credential");
+    expect(unavailable("kimi-code-plan-cn/k3.2-flash")).toBe("missing-provider-config");
+    expect(unavailable("openai/gpt-6-luna")).toBe("credential-expired");
   }, 120_000);
 
   it("never takes a Claude route before the Claude reset and never MiniMax M3 anywhere", () => {
@@ -301,21 +324,145 @@ describe("plan-aware daily pick", () => {
       ],
       status: {
         "claude": { state: "GO" },
-        "minimax-cn-coding-plan": { state: "GO" },
+        "minimax-cn-coding-plan": { state: "WAIT" },
       },
     });
-    const before = runPick(f, ["--skip-plan", "opencode-go", "--now", "2027-01-05T14:59:59+07:00"]);
+    setProviders(f, {
+      "minimax-cn-coding-plan": { state: "unavailable", reason: "missing-credential" },
+      "claude-agent": { state: "unavailable", reason: "unsupported-provider" },
+    });
+    const before = runPick(f, withProviders(["--skip-plan", "opencode-go", "--now", "2027-01-05T14:59:59+07:00"], f));
     expect(before.status).toBe(3);
     const out = JSON.parse(before.stdout) as PlanOutput;
     const reason = (route: string) => out.widen?.find((row) => row.route === route)?.reason;
     expect(reason("claude-agent/sonnet")).toBe("claude-reset");
     expect(reason("minimax-cn-coding-plan/MiniMax-M3")).toBe("minimax-m3-banned");
     expect(reason("minimax-cn-coding-plan/MiniMax-M3.1-Flash")).not.toBe("minimax-m3-banned");
-    const after = runPick(f, ["--skip-plan", "opencode-go", "--now", "2027-01-05T15:00:00+07:00"]);
+    const after = runPick(f, withProviders(["--skip-plan", "opencode-go", "--now", "2027-01-05T15:00:00+07:00"], f));
     expect(after.status).toBe(3);
     const afterOut = JSON.parse(after.stdout) as PlanOutput;
     expect(afterOut.widen?.find((row) => row.route === "claude-agent/sonnet")?.reason)
       .not.toBe("claude-reset");
+  }, 120_000);
+
+  it("selects the next due route on MiniMax, OpenKodo, Kimi, or Codex when its plan has room", () => {
+    const f = makeFixture({
+      routes: [
+        "opencode/mimo-v2.6-flash-free",
+        "minimax-cn-coding-plan/MiniMax-M3",
+        "minimax-cn-coding-plan/MiniMax-M3.1-Flash",
+        "openkodo/muse-ember-1.1",
+        "kimi-code-plan-cn/k3.2-flash",
+        "openai/gpt-6.2-sol",
+      ],
+      status: {
+        "opencode-go": { state: "WAIT" },
+        "opencode-free-mimo": { state: "WAIT", reason: "weekly pace" },
+        "minimax-cn-coding-plan": { state: "GO" },
+        "openkodo": { state: "GO" },
+        "kimi-for-coding": { state: "GO" },
+        "codex": { state: "GO" },
+      },
+    });
+    setProviders(f, {
+      "minimax-cn-coding-plan": { state: "ready" },
+      "openkodo": { state: "ready" },
+      "kimi-code-plan-cn": { state: "ready" },
+      "openai": { state: "ready" },
+    });
+    const out = pick(f, withProviders(["--skip-plan", "opencode-go"], f));
+    expect(out.model).toBe("MiniMax-M3.1-Flash");
+    expect(out.route).toBe("minimax-cn-coding-plan/MiniMax-M3.1-Flash");
+    expect(out.plan).toBe("minimax-cn-coding-plan");
+    expect(out.reason).toBe("widen");
+  }, 120_000);
+
+  it("moves to the next ready plan and reports the unavailable routes with their reasons", () => {
+    const f = makeFixture({
+      routes: [
+        "minimax-cn-coding-plan/MiniMax-M3.1-Flash",
+        "openkodo/muse-ember-1.1",
+        "kimi-code-plan-cn/k3.2-flash",
+        "openai/gpt-6-luna",
+        "opencode/mimo-v2.6-flash-free",
+      ],
+      status: {
+        "opencode-go": { state: "WAIT" },
+        "opencode-free-mimo": { state: "GO" },
+        "minimax-cn-coding-plan": { state: "GO" },
+        "openkodo": { state: "GO" },
+        "kimi-for-coding": { state: "GO" },
+        "codex": { state: "GO" },
+      },
+    });
+    setProviders(f, {
+      "minimax-cn-coding-plan": { state: "unavailable", reason: "missing-credential" },
+      "openkodo": { state: "unavailable", reason: "missing-credential" },
+      "kimi-code-plan-cn": { state: "unavailable", reason: "missing-provider-config" },
+      "openai": { state: "unavailable", reason: "credential-expired" },
+    });
+    const out = pick(f, withProviders(["--skip-plan", "opencode-go"], f));
+    expect(out.model).toBe("mimo-v2.6-flash-free");
+    expect(out.route).toBe("opencode/mimo-v2.6-flash-free");
+    expect(out.plan).toBe("opencode-free-mimo");
+    expect(out.reason).toBe("widen");
+    const reason = (route: string) => out.unavailable?.find((row) => row.route === route)?.reason;
+    expect(reason("minimax-cn-coding-plan/MiniMax-M3.1-Flash")).toBe("missing-credential");
+    expect(reason("openkodo/muse-ember-1.1")).toBe("missing-credential");
+    expect(reason("kimi-code-plan-cn/k3.2-flash")).toBe("missing-provider-config");
+    expect(reason("openai/gpt-6-luna")).toBe("credential-expired");
+  }, 120_000);
+
+  it("does not resume a saved pick that is banned, before the Claude reset, or unavailable", () => {
+    const f = makeFixture({
+      routes: [
+        "claude-agent/sonnet",
+        "minimax-cn-coding-plan/MiniMax-M3",
+        "minimax-cn-coding-plan/MiniMax-M3.1-Flash",
+        "openkodo/muse-ember-1.1",
+        "opencode/mimo-v2.6-flash-free",
+      ],
+      status: {
+        "opencode-go": { state: "WAIT" },
+        "opencode-free-mimo": { state: "GO" },
+        "claude": { state: "GO" },
+        "minimax-cn-coding-plan": { state: "GO" },
+        "openkodo": { state: "GO" },
+      },
+    });
+    setProviders(f, {
+      "claude-agent": { state: "unavailable", reason: "unsupported-provider" },
+      "minimax-cn-coding-plan": { state: "ready" },
+      "openkodo": { state: "unavailable", reason: "missing-credential" },
+    });
+    const day = (record: Record<string, unknown>) =>
+      writeFileSync(join(f.days, `${DATE}.json`), JSON.stringify({ date: DATE, run_ids: [], ...record }));
+    day({ model: "MiniMax-M3", route: "minimax-cn-coding-plan/MiniMax-M3", plan: "minimax-cn-coding-plan" });
+    let out = pick(f, withProviders(["--skip-plan", "opencode-go", "--now", "2027-01-01T09:00:00+07:00"], f));
+    expect(out.reason).not.toBe("resume");
+    expect(out.route).toBe("minimax-cn-coding-plan/MiniMax-M3.1-Flash");
+    day({ model: "sonnet", route: "claude-agent/sonnet", plan: "claude" });
+    out = pick(f, withProviders(["--skip-plan", "opencode-go", "--now", "2027-01-05T14:59:59+07:00"], f));
+    expect(out.reason).not.toBe("resume");
+    expect(out.route).toBe("minimax-cn-coding-plan/MiniMax-M3.1-Flash");
+    day({ model: "muse-ember-1.1", route: "openkodo/muse-ember-1.1", plan: "openkodo" });
+    out = pick(f, withProviders(["--skip-plan", "opencode-go"], f));
+    expect(out.reason).not.toBe("resume");
+    expect(out.route).toBe("minimax-cn-coding-plan/MiniMax-M3.1-Flash");
+    day({ model: "MiniMax-M3.1-Flash", route: "minimax-cn-coding-plan/MiniMax-M3.1-Flash", plan: "minimax-cn-coding-plan" });
+    out = pick(f, withProviders(["--skip-plan", "opencode-go"], f));
+    expect(out.reason).toBe("resume");
+    expect(out.route).toBe("minimax-cn-coding-plan/MiniMax-M3.1-Flash");
+    expect(out.plan).toBe("minimax-cn-coding-plan");
+  }, 120_000);
+
+  it("refuses a malformed provider readiness file as an input fault", () => {
+    const f = makeFixture();
+    writeFileSync(f.providers, "{not json");
+    const result = runPick(f, withProviders(["--skip-plan", "opencode-go"], f));
+    expect(result.status).toBe(2);
+    expect(result.stdout).toBe("");
+    expect(result.stderr).toContain("daily-pick:");
   }, 120_000);
 
   it("skips for nothing due only when no route is untested and no board entry is due", () => {

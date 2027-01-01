@@ -112,7 +112,7 @@ function fixture(): Fixture {
   const sink = join(root, "notify-sink.txt");
   const marker = join(root, "openchamber-ran.txt");
   const meminfo = join(root, "meminfo");
-  for (const dir of [join(repo, "harness"), home, bin, runs, days]) mkdirSync(dir, { recursive: true });
+  for (const dir of [join(repo, "harness", "model-guide"), home, bin, runs, days]) mkdirSync(dir, { recursive: true });
 
   writeFileSync(pricing, JSON.stringify({
     schema: 1, source: "test", retrieved: DATE, provider: "opencode-go",
@@ -129,11 +129,9 @@ function fixture(): Fixture {
   // The D28 memory seam: a fixture file, never the real /proc/meminfo.
   writeFileSync(meminfo, "MemTotal: 16384000 kB\nMemAvailable: 16000000 kB\n");
 
-  copyFileSync(join(HARNESS, "cron-daily.sh"), join(repo, "harness/cron-daily.sh"));
-  copyFileSync(join(HARNESS, "watch-catalog.py"), join(repo, "harness/watch-catalog.py"));
+  for (const name of ["cron-daily.sh", "opencode-host.sh", "ark-provider.sh", "model-guide/leak-check.ts", "check-kept.py", "keep_published.py", "watch-catalog.py"])
+    copyFileSync(join(HARNESS, name), join(repo, "harness", name));
   writeFileSync(join(repo, "harness/export-evidence.py"), "import sys\nsys.exit(0)\n");
-  // cron-daily.sh sources opencode-host.sh (track opencode_host_isolation).
-  copyFileSync(join(HARNESS, "opencode-host.sh"), join(repo, "harness/opencode-host.sh"));
   for (const name of ["daily-pick.ts", "go-cost.ts", "candidate-contract.ts", "package.json", "toolchain.sh"])
     symlinkSync(join(HARNESS, name), join(repo, "harness", name));
   symlinkSync(join(HARNESS, "node_modules"), join(repo, "harness/node_modules"));
@@ -178,6 +176,7 @@ function runJob(f: Fixture, options: { args?: string[]; env?: Record<string, str
   const env: Record<string, string> = {
     PATH: `${f.bin}:${dirname(process.execPath)}:/usr/bin:/bin`,
     HOME: f.home, TMPDIR: f.root, TSX_DISABLE_CACHE: "1", _BENCH_ENV_LOADED: "1",
+    VITEST: "1",
     GIT_CONFIG_GLOBAL: "/dev/null", GIT_CONFIG_SYSTEM: "/dev/null",
     BENCH_RUNS_ROOT: f.runs, BENCH_PRICING_PATH: f.pricing, BENCH_DAILY_DIR: f.days,
     BENCH_DAILY_DATE: DATE, BENCH_DAILY_GO_FREEZE_END: "1970-01-01",

@@ -4,6 +4,7 @@
 #   provider-credential.sh seed <provider>
 #   provider-credential.sh export <provider>
 #   provider-credential.sh scan-values <provider>
+#   provider-credential.sh probe <provider>
 #
 # `seed` reads the shared store with one `opencode auth export` call, retried
 # on a transient failure with the waits of `BENCH_CREDENTIAL_SEED_DELAYS`
@@ -32,8 +33,8 @@ set -euo pipefail
 
 MODE="${1:-}"
 PROVIDER="${2:-}"
-if [ "$MODE" != "seed" ] && [ "$MODE" != "export" ] && [ "$MODE" != "scan-values" ]; then
-  echo "provider-credential: the mode must be seed, export, or scan-values" >&2
+if [ "$MODE" != "seed" ] && [ "$MODE" != "export" ] && [ "$MODE" != "scan-values" ] && [ "$MODE" != "probe" ]; then
+  echo "provider-credential: the mode must be seed, export, scan-values, or probe" >&2
   exit 2
 fi
 if [ -z "$PROVIDER" ]; then
@@ -239,6 +240,54 @@ read_seed_payload() {
     return 2
   done
 }
+
+if [ "$MODE" = "probe" ]; then
+  # Metadata only: presence, type, and expiry of the one active entry. No
+  # secret value reaches stdout, stderr, or a file. The shared export path and
+  # its isolation are the seed path's own.
+  probe_rc=0
+  payload="$(read_seed_payload)" || probe_rc=$?
+  if [ "$probe_rc" -ne 0 ]; then
+    reason="probe-failed"
+    if grep -qi "ambiguous" "$SEL_FILE" 2>/dev/null; then
+      reason="ambiguous"
+    elif grep -qi "holds no active entry of provider\|holds no value" "$SEL_FILE" 2>/dev/null; then
+      reason="missing-entry"
+    fi
+    MG_PROVIDER="$PROVIDER" MG_REASON="$reason" node -e '
+process.stdout.write(JSON.stringify({
+  provider: process.env.MG_PROVIDER,
+  present: false,
+  reason: process.env.MG_REASON,
+}) + "\n");
+'
+    exit 0
+  fi
+  printf '%s\n' "$payload" | MG_PROVIDER="$PROVIDER" node -e '
+let raw = "";
+process.stdin.setEncoding("utf8");
+process.stdin.on("data", (chunk) => { raw += chunk; });
+process.stdin.on("end", () => {
+  const start = raw.indexOf("[");
+  const end = raw.lastIndexOf("]");
+  if (start === -1 || end <= start) process.exit(2);
+  let data;
+  try { data = JSON.parse(raw.slice(start, end + 1)); } catch { process.exit(2); }
+  if (!Array.isArray(data) || data.length !== 1) process.exit(2);
+  const entry = data[0];
+  const value = entry && typeof entry === "object" && !Array.isArray(entry) ? entry.value : null;
+  if (!value || typeof value !== "object" || Array.isArray(value)) process.exit(2);
+  const out = {
+    provider: process.env.MG_PROVIDER,
+    present: true,
+    type: typeof value.type === "string" ? value.type : "unknown",
+  };
+  if (typeof value.expires === "number" && Number.isFinite(value.expires)) out.expires = value.expires;
+  process.stdout.write(JSON.stringify(out) + "\n");
+});
+' || refuse "the credential probe failed"
+  exit 0
+fi
 
 if [ "$MODE" = "seed" ]; then
   seed_rc=0
