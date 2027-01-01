@@ -218,7 +218,7 @@ describe("Ark provider routes in the OpenCode runner", () => {
     const run = readFileSync(resolve(HARNESS, "run.sh"), "utf8");
     expect(run).toContain('credential_json=\'{"integration":"volcengine-agent-plan"');
     expect(run).toContain('ark_provider="$PROVIDER"');
-    expect(run).toContain('...(E.ARK_PROVIDER ? { provider: E.ARK_PROVIDER } : {})');
+    expect(run).toContain('...(E.ARK_PROVIDER ? { provider: E.ARK_PROVIDER } : E.PROVIDER_CREDENTIAL ? { provider: E.PROVIDER_CREDENTIAL } : {})');
   });
 
   it("reads the 5h and weekly windows from arkcli and stops at 95 %", () => {
