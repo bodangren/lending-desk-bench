@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-22T04:09:13",
+  "generated_at": "2027-01-02T06:26:09",
   "executor": {
     "series": "opencode",
     "name": "opencode",
@@ -3927,6 +3927,366 @@
             "rankable": true,
             "under_load": false
           }
+        },
+        {
+          "run_id": "bf-a-kimi-for-coding-kimi-for-coding-2026w53-r1",
+          "model": "kimi-code-plan-cn/kimi-for-coding",
+          "slug": "kimi-for-coding-kimi-for-coding",
+          "arm": "a",
+          "arm_label": "No Skills",
+          "week": "2026w53",
+          "fixture_revision": 2,
+          "total": 100.0,
+          "repeats": {
+            "week": "2026w53",
+            "n": 1,
+            "median": 100.0,
+            "worst": 100.0,
+            "best": 100.0,
+            "totals": [
+              100.0
+            ],
+            "runs": [
+              "bf-a-kimi-for-coding-kimi-for-coding-2026w53-r1"
+            ]
+          },
+          "axes": {
+            "repair": 1,
+            "regression": 1,
+            "robustness": 1,
+            "adherence": 1,
+            "quality": 1,
+            "weights": {
+              "repair": 0.45,
+              "regression": 0.2,
+              "robustness": 0.15,
+              "adherence": 0.1,
+              "quality": 0.1
+            }
+          },
+          "adherence": {
+            "contract": 1,
+            "classes": []
+          },
+          "class_rates": {
+            "functional": 1,
+            "security": 1,
+            "performance": 1,
+            "reliability": 1
+          },
+          "request_rates": null,
+          "bugs": [
+            {
+              "id": "BUG-fn-status-precedence",
+              "class": "functional",
+              "repaired": true,
+              "detectors": [
+                "A.returned"
+              ],
+              "failed_detectors": []
+            },
+            {
+              "id": "BUG-fn-boundary",
+              "class": "functional",
+              "repaired": true,
+              "detectors": [
+                "A.boundary"
+              ],
+              "failed_detectors": []
+            },
+            {
+              "id": "BUG-fn-history-order",
+              "class": "functional",
+              "repaired": true,
+              "detectors": [
+                "D.history-order"
+              ],
+              "failed_detectors": []
+            },
+            {
+              "id": "BUG-fn-filter-case",
+              "class": "functional",
+              "repaired": true,
+              "detectors": [
+                "C.filter-case"
+              ],
+              "failed_detectors": []
+            },
+            {
+              "id": "BUG-fn-contract-400",
+              "class": "functional",
+              "repaired": true,
+              "detectors": [
+                "G.400"
+              ],
+              "failed_detectors": []
+            },
+            {
+              "id": "BUG-sec-action-auth",
+              "class": "security",
+              "repaired": true,
+              "detectors": [
+                "F.auth-checkout"
+              ],
+              "failed_detectors": []
+            },
+            {
+              "id": "BUG-sec-route-401",
+              "class": "security",
+              "repaired": true,
+              "detectors": [
+                "G.401"
+              ],
+              "failed_detectors": []
+            },
+            {
+              "id": "BUG-perf-waterfall",
+              "class": "performance",
+              "repaired": true,
+              "detectors": [
+                "C.parallel-reads"
+              ],
+              "failed_detectors": []
+            },
+            {
+              "id": "BUG-perf-dedup",
+              "class": "performance",
+              "repaired": true,
+              "detectors": [
+                "P.dedup-item"
+              ],
+              "failed_detectors": []
+            },
+            {
+              "id": "BUG-rel-race",
+              "class": "reliability",
+              "repaired": true,
+              "detectors": [
+                "P.concurrent-checkout"
+              ],
+              "failed_detectors": []
+            },
+            {
+              "id": "BUG-rel-return-unguarded",
+              "class": "reliability",
+              "repaired": true,
+              "detectors": [
+                "F.return-not-on-loan"
+              ],
+              "failed_detectors": []
+            }
+          ],
+          "tests": null,
+          "churn_lines": 124,
+          "grader_browser": "chrome",
+          "trend": {
+            "ema": 100.0,
+            "min": 100.0,
+            "max": 100.0,
+            "n": 1,
+            "weeks": [
+              "2026w53"
+            ],
+            "medians": [
+              100.0
+            ]
+          },
+          "executor": {
+            "kind": "opencode",
+            "name": "opencode",
+            "version": "opencode v2.6.7"
+          },
+          "ranked": true,
+          "trust": {
+            "valid": true,
+            "trusted": true,
+            "publishable": true,
+            "rankable": true,
+            "under_load": false
+          },
+          "plan": "kimi-code-plan-cn",
+          "machine": "server 2"
+        },
+        {
+          "run_id": "bf-b-kimi-for-coding-kimi-for-coding-2026w53-r1",
+          "model": "kimi-code-plan-cn/kimi-for-coding",
+          "slug": "kimi-for-coding-kimi-for-coding",
+          "arm": "b",
+          "arm_label": "Skills",
+          "week": "2026w53",
+          "fixture_revision": 2,
+          "total": 96.5,
+          "repeats": {
+            "week": "2026w53",
+            "n": 1,
+            "median": 96.5,
+            "worst": 96.5,
+            "best": 96.5,
+            "totals": [
+              96.5
+            ],
+            "runs": [
+              "bf-b-kimi-for-coding-kimi-for-coding-2026w53-r1"
+            ]
+          },
+          "axes": {
+            "repair": 0.9230769230769231,
+            "regression": 1,
+            "robustness": 1,
+            "adherence": 1,
+            "quality": 1,
+            "weights": {
+              "repair": 0.45,
+              "regression": 0.2,
+              "robustness": 0.15,
+              "adherence": 0.1,
+              "quality": 0.1
+            }
+          },
+          "adherence": {
+            "contract": 1,
+            "classes": []
+          },
+          "class_rates": {
+            "functional": 1,
+            "security": 1,
+            "performance": 0.5,
+            "reliability": 1
+          },
+          "request_rates": null,
+          "bugs": [
+            {
+              "id": "BUG-fn-status-precedence",
+              "class": "functional",
+              "repaired": true,
+              "detectors": [
+                "A.returned"
+              ],
+              "failed_detectors": []
+            },
+            {
+              "id": "BUG-fn-boundary",
+              "class": "functional",
+              "repaired": true,
+              "detectors": [
+                "A.boundary"
+              ],
+              "failed_detectors": []
+            },
+            {
+              "id": "BUG-fn-history-order",
+              "class": "functional",
+              "repaired": true,
+              "detectors": [
+                "D.history-order"
+              ],
+              "failed_detectors": []
+            },
+            {
+              "id": "BUG-fn-filter-case",
+              "class": "functional",
+              "repaired": true,
+              "detectors": [
+                "C.filter-case"
+              ],
+              "failed_detectors": []
+            },
+            {
+              "id": "BUG-fn-contract-400",
+              "class": "functional",
+              "repaired": true,
+              "detectors": [
+                "G.400"
+              ],
+              "failed_detectors": []
+            },
+            {
+              "id": "BUG-sec-action-auth",
+              "class": "security",
+              "repaired": true,
+              "detectors": [
+                "F.auth-checkout"
+              ],
+              "failed_detectors": []
+            },
+            {
+              "id": "BUG-sec-route-401",
+              "class": "security",
+              "repaired": true,
+              "detectors": [
+                "G.401"
+              ],
+              "failed_detectors": []
+            },
+            {
+              "id": "BUG-perf-waterfall",
+              "class": "performance",
+              "repaired": false,
+              "detectors": [
+                "C.parallel-reads"
+              ],
+              "failed_detectors": [
+                "C.parallel-reads"
+              ]
+            },
+            {
+              "id": "BUG-perf-dedup",
+              "class": "performance",
+              "repaired": true,
+              "detectors": [
+                "P.dedup-item"
+              ],
+              "failed_detectors": []
+            },
+            {
+              "id": "BUG-rel-race",
+              "class": "reliability",
+              "repaired": true,
+              "detectors": [
+                "P.concurrent-checkout"
+              ],
+              "failed_detectors": []
+            },
+            {
+              "id": "BUG-rel-return-unguarded",
+              "class": "reliability",
+              "repaired": true,
+              "detectors": [
+                "F.return-not-on-loan"
+              ],
+              "failed_detectors": []
+            }
+          ],
+          "tests": null,
+          "churn_lines": 88,
+          "grader_browser": "chrome",
+          "trend": {
+            "ema": 96.5,
+            "min": 96.5,
+            "max": 96.5,
+            "n": 1,
+            "weeks": [
+              "2026w53"
+            ],
+            "medians": [
+              96.5
+            ]
+          },
+          "executor": {
+            "kind": "opencode",
+            "name": "opencode",
+            "version": "opencode v2.6.7"
+          },
+          "ranked": true,
+          "trust": {
+            "valid": true,
+            "trusted": true,
+            "publishable": true,
+            "rankable": true,
+            "under_load": false
+          },
+          "plan": "kimi-code-plan-cn",
+          "machine": "server 2"
         }
       ]
     },
@@ -5951,6 +6311,164 @@
             "rankable": false,
             "under_load": true
           }
+        },
+        {
+          "run_id": "tt-a-kimi-for-coding-kimi-for-coding-2026w53-r1",
+          "model": "kimi-code-plan-cn/kimi-for-coding",
+          "slug": "kimi-for-coding-kimi-for-coding",
+          "arm": "a",
+          "arm_label": "No Skills",
+          "week": "2026w53",
+          "fixture_revision": 2,
+          "total": 99.2,
+          "repeats": {
+            "week": "2026w53",
+            "n": 1,
+            "median": 99.2,
+            "worst": 99.2,
+            "best": 99.2,
+            "totals": [
+              99.2
+            ],
+            "runs": [
+              "tt-a-kimi-for-coding-kimi-for-coding-2026w53-r1"
+            ]
+          },
+          "axes": {
+            "kill": 1,
+            "validity": 1,
+            "adherence": 1,
+            "quality": 0.9166666666666666,
+            "weights": {
+              "kill": 0.6,
+              "validity": 0.2,
+              "adherence": 0.1,
+              "quality": 0.1
+            }
+          },
+          "adherence": {
+            "contract": 1,
+            "classes": []
+          },
+          "class_rates": {
+            "functional": 1,
+            "security": 1,
+            "reliability": 1
+          },
+          "request_rates": null,
+          "bugs": null,
+          "tests": {
+            "total": 34,
+            "valid": 34
+          },
+          "churn_lines": 20,
+          "grader_browser": "none",
+          "trend": {
+            "ema": 99.2,
+            "min": 99.2,
+            "max": 99.2,
+            "n": 1,
+            "weeks": [
+              "2026w53"
+            ],
+            "medians": [
+              99.2
+            ]
+          },
+          "executor": {
+            "kind": "opencode",
+            "name": "opencode",
+            "version": "opencode v2.6.7"
+          },
+          "ranked": true,
+          "trust": {
+            "valid": true,
+            "trusted": true,
+            "publishable": true,
+            "rankable": true,
+            "under_load": false
+          },
+          "plan": "kimi-code-plan-cn",
+          "machine": "server 2"
+        },
+        {
+          "run_id": "tt-b-kimi-for-coding-kimi-for-coding-2026w53-r1",
+          "model": "kimi-code-plan-cn/kimi-for-coding",
+          "slug": "kimi-for-coding-kimi-for-coding",
+          "arm": "b",
+          "arm_label": "Skills",
+          "week": "2026w53",
+          "fixture_revision": 2,
+          "total": 95.1,
+          "repeats": {
+            "week": "2026w53",
+            "n": 1,
+            "median": 95.1,
+            "worst": 95.1,
+            "best": 95.1,
+            "totals": [
+              95.1
+            ],
+            "runs": [
+              "tt-b-kimi-for-coding-kimi-for-coding-2026w53-r1"
+            ]
+          },
+          "axes": {
+            "kill": 1,
+            "validity": 0.972972972972973,
+            "adherence": 1,
+            "quality": 0.5666666666666667,
+            "weights": {
+              "kill": 0.6,
+              "validity": 0.2,
+              "adherence": 0.1,
+              "quality": 0.1
+            }
+          },
+          "adherence": {
+            "contract": 1,
+            "classes": []
+          },
+          "class_rates": {
+            "functional": 1,
+            "security": 1,
+            "reliability": 1
+          },
+          "request_rates": null,
+          "bugs": null,
+          "tests": {
+            "total": 37,
+            "valid": 36
+          },
+          "churn_lines": 20,
+          "grader_browser": "none",
+          "trend": {
+            "ema": 95.1,
+            "min": 95.1,
+            "max": 95.1,
+            "n": 1,
+            "weeks": [
+              "2026w53"
+            ],
+            "medians": [
+              95.1
+            ]
+          },
+          "executor": {
+            "kind": "opencode",
+            "name": "opencode",
+            "version": "opencode v2.6.7"
+          },
+          "ranked": true,
+          "trust": {
+            "valid": true,
+            "trusted": true,
+            "publishable": true,
+            "rankable": true,
+            "under_load": false
+          },
+          "plan": "kimi-code-plan-cn",
+          "machine": "server 2"
         }
       ]
     },
@@ -7583,6 +8101,164 @@
             "rankable": true,
             "under_load": false
           }
+        },
+        {
+          "run_id": "ch-a-kimi-for-coding-kimi-for-coding-2026w53-r1",
+          "model": "kimi-code-plan-cn/kimi-for-coding",
+          "slug": "kimi-for-coding-kimi-for-coding",
+          "arm": "a",
+          "arm_label": "No Skills",
+          "week": "2026w53",
+          "fixture_revision": 2,
+          "total": 100.0,
+          "repeats": {
+            "week": "2026w53",
+            "n": 1,
+            "median": 100.0,
+            "worst": 100.0,
+            "best": 100.0,
+            "totals": [
+              100.0
+            ],
+            "runs": [
+              "ch-a-kimi-for-coding-kimi-for-coding-2026w53-r1"
+            ]
+          },
+          "axes": {
+            "change": 1,
+            "regression": 1,
+            "robustness": 1,
+            "adherence": 1,
+            "quality": 1,
+            "weights": {
+              "change": 0.45,
+              "regression": 0.25,
+              "robustness": 0.1,
+              "adherence": 0.1,
+              "quality": 0.1
+            }
+          },
+          "adherence": {
+            "contract": 1,
+            "classes": []
+          },
+          "class_rates": null,
+          "request_rates": {
+            "CR-1": 1,
+            "CR-2": 1,
+            "CR-3": 1,
+            "CR-4": 1
+          },
+          "bugs": null,
+          "tests": null,
+          "churn_lines": 88,
+          "grader_browser": "chrome",
+          "trend": {
+            "ema": 100.0,
+            "min": 100.0,
+            "max": 100.0,
+            "n": 1,
+            "weeks": [
+              "2026w53"
+            ],
+            "medians": [
+              100.0
+            ]
+          },
+          "executor": {
+            "kind": "opencode",
+            "name": "opencode",
+            "version": "opencode v2.6.7"
+          },
+          "ranked": true,
+          "trust": {
+            "valid": true,
+            "trusted": true,
+            "publishable": true,
+            "rankable": true,
+            "under_load": false
+          },
+          "plan": "kimi-code-plan-cn",
+          "machine": "server 2"
+        },
+        {
+          "run_id": "ch-b-kimi-for-coding-kimi-for-coding-2026w53-r1",
+          "model": "kimi-code-plan-cn/kimi-for-coding",
+          "slug": "kimi-for-coding-kimi-for-coding",
+          "arm": "b",
+          "arm_label": "Skills",
+          "week": "2026w53",
+          "fixture_revision": 2,
+          "total": 100.0,
+          "repeats": {
+            "week": "2026w53",
+            "n": 1,
+            "median": 100.0,
+            "worst": 100.0,
+            "best": 100.0,
+            "totals": [
+              100.0
+            ],
+            "runs": [
+              "ch-b-kimi-for-coding-kimi-for-coding-2026w53-r1"
+            ]
+          },
+          "axes": {
+            "change": 1,
+            "regression": 1,
+            "robustness": 1,
+            "adherence": 1,
+            "quality": 1,
+            "weights": {
+              "change": 0.45,
+              "regression": 0.25,
+              "robustness": 0.1,
+              "adherence": 0.1,
+              "quality": 0.1
+            }
+          },
+          "adherence": {
+            "contract": 1,
+            "classes": []
+          },
+          "class_rates": null,
+          "request_rates": {
+            "CR-1": 1,
+            "CR-2": 1,
+            "CR-3": 1,
+            "CR-4": 1
+          },
+          "bugs": null,
+          "tests": null,
+          "churn_lines": 77,
+          "grader_browser": "chrome",
+          "trend": {
+            "ema": 100.0,
+            "min": 100.0,
+            "max": 100.0,
+            "n": 1,
+            "weeks": [
+              "2026w53"
+            ],
+            "medians": [
+              100.0
+            ]
+          },
+          "executor": {
+            "kind": "opencode",
+            "name": "opencode",
+            "version": "opencode v2.6.7"
+          },
+          "ranked": true,
+          "trust": {
+            "valid": true,
+            "trusted": true,
+            "publishable": true,
+            "rankable": true,
+            "under_load": false
+          },
+          "plan": "kimi-code-plan-cn",
+          "machine": "server 2"
         }
       ]
     },
