@@ -1025,41 +1025,9 @@ process.stdout.write(JSON.stringify(entry) + "\n");
   if provider_is_generic "$PROVIDER"; then
     provider_meta_file="$OUT/executor/provider-config.json"
     PROVIDER_ID="$PROVIDER" OUT_META="$provider_meta_file" \
-      BENCH_OPENCODE_CONFIG="${BENCH_OPENCODE_CONFIG:-$HOME/.config/opencode/opencode.json}" node -e '
-const fs = require("node:fs");
-const secretKey = /^(apiKey|key|token|secret|password|headers?|auth|authorization|access|refresh|credential)$/i;
-const clean = (value) => {
-  if (Array.isArray(value)) return value.map(clean);
-  if (value && typeof value === "object") {
-    const out = {};
-    for (const [key, item] of Object.entries(value)) {
-      if (secretKey.test(key)) continue;
-      out[key] = clean(item);
-    }
-    return out;
-  }
-  return value;
-};
-let doc = null;
-try { doc = JSON.parse(fs.readFileSync(process.env.BENCH_OPENCODE_CONFIG, "utf8")); } catch {}
-let entry = null;
-if (doc && typeof doc === "object") {
-  const providers = doc.providers && typeof doc.providers === "object" && !Array.isArray(doc.providers) ? doc.providers : {};
-  const legacy = doc.provider && typeof doc.provider === "object" && !Array.isArray(doc.provider) ? doc.provider : {};
-  const raw = providers[process.env.PROVIDER_ID] && typeof providers[process.env.PROVIDER_ID] === "object"
-    ? providers[process.env.PROVIDER_ID]
-    : legacy[process.env.PROVIDER_ID] && typeof legacy[process.env.PROVIDER_ID] === "object"
-      ? legacy[process.env.PROVIDER_ID] : null;
-  if (raw !== null) {
-    const cleaned = clean(raw);
-    entry = {};
-    for (const field of ["name", "package", "npm", "api", "settings", "discovery", "models"]) {
-      if (Object.hasOwn(cleaned, field)) entry[field] = cleaned[field];
-    }
-  }
-}
-fs.writeFileSync(process.env.OUT_META, JSON.stringify(entry ?? {}));
-' || { rm -f "$provider_meta_file"; provider_meta_file=""; }
+      BENCH_OPENCODE_CONFIG="${BENCH_OPENCODE_CONFIG:-$HOME/.config/opencode/opencode.json}" \
+      "$H/node_modules/.bin/tsx" "$H/provider-config-meta.ts" > "$provider_meta_file" \
+      || { rm -f "$provider_meta_file"; provider_meta_file=""; }
   fi
 
   config_generator='
