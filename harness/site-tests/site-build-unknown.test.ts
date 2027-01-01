@@ -17,21 +17,32 @@ const goNames = [
   "hy4-flash", "subq-savant-1.4",
 ];
 
-function data(unknown: boolean): any {
-  const score = (key: string, job: string) => ({
+type Extra = {
+  public?: any[];
+  go?: Record<string, { free: boolean }>;
+  families?: Record<string, string>;
+  ratings?: any[];
+};
+
+function data(unknown: boolean, extra: Extra = {}): any {
+  const score = (key: string, job: string, over: object = {}) => ({
     job, key, effort: "default", rating: 0, low: -10, high: 10, duels: 4,
-    free: true, firm: false, accepted: true,
+    free: true, firm: false, accepted: true, ...over,
   });
   const ratings = [
     score("iceman-free", "building"), score("iceman-free", "reviewing"),
     score("hy4-flash-free", "building"), score("hy4-flash-free", "reviewing"),
+    ...(extra.ratings ?? []),
   ];
   if (unknown) ratings.push({ ...score("invented-contributor-free", "building"), rating: 1000 });
   const records: Record<string, Record<string, number[]>> = {};
   for (const r of ratings) records[`${r.job}|${r.key}|${r.effort}`] = { Test: [2, 0, 2] };
   return {
     today, window: { from: "2026-11-01", to: today }, typical: [100, 100, 0, 0], typical_runs: 1,
-    go: Object.fromEntries(goNames.map((k) => [k, { allow: {}, rates: rate(), tiers: [rate()], free: false }])),
+    go: {
+      ...Object.fromEntries(goNames.map((k) => [k, { allow: {}, rates: rate(), tiers: [rate()], free: false }])),
+      ...Object.fromEntries(Object.entries(extra.go ?? {}).map(([k, v]) => [k, { allow: {}, rates: rate(), tiers: [rate()], free: v.free }])),
+    },
     plan_rates: {
       claude: { sonnet: rate(), opus: rate() }, deepseek: { "deepseek-flash": rate() },
       codex: { "gpt-6.3-astra": rate(), "gpt-6.2-sol": rate() },
@@ -41,7 +52,9 @@ function data(unknown: boolean): any {
     public: [
       { id: "iceman-free", name: "Iceman", released: today, free: true },
       { id: "hy4-flash-free", name: "Hy4.1 Flash (free offer)", released: today, free: true },
+      ...(extra.public ?? []),
     ],
+    ...(extra.families ? { families: extra.families } : {}),
     ratings, runs: [], records, tested: {}, close: {}, task_time: {}, speed: [], first_seen: {},
   };
 }
@@ -59,21 +72,33 @@ function plans(): any {
   };
 }
 
-function build(unknown: boolean) {
+function build(unknown: boolean, extra: Extra = {}) {
   const root = mkdtempSync(join(BOX, unknown ? "with-" : "without-"));
   const src = join(root, "site-design"), out = join(root, "out");
   mkdirSync(join(src, "tools"), { recursive: true });
   for (const f of ["build.py", "site.css", "site.js"]) copyFileSync(join(SRC, f), join(src, f));
   copyFileSync(join(SRC, "tools", "font.woff2"), join(src, "tools", "font.woff2"));
   writeFileSync(join(src, "plans.json"), JSON.stringify(plans()));
-  writeFileSync(join(src, "data.json"), JSON.stringify(data(unknown)));
+  writeFileSync(join(src, "data.json"), JSON.stringify(data(unknown, extra)));
   const r = spawnSync("python3", [join(src, "build.py")], {
     encoding: "utf8", env: { ...process.env, SITE_OUT: out, SITE_PREVIOUS: "" },
   });
   return { r, out };
 }
 
+function pageOf(out: string): any {
+  const html = readFileSync(join(out, "index.html"), "utf8");
+  const match = html.match(/const UP="",D=(.*?);\n/s);
+  expect(match).not.toBeNull();
+  return JSON.parse(match![1]);
+}
+
 describe("site build with an unknown model", () => {
+  const score = (key: string, job: string) => ({
+    job, key, effort: "default", rating: 0, low: -10, high: 10, duels: 4,
+    free: true, firm: false, accepted: true,
+  });
+
   it("leaves an invented model out, names it in the log, and keeps known output equal", () => {
     const withUnknown = build(true);
     expect(withUnknown.r.status, withUnknown.r.stderr).toBe(0);
@@ -83,11 +108,50 @@ describe("site build with an unknown model", () => {
     for (const name of ["index.html", "subscriptions.html", "feed.xml", "site-data.json"]) {
       expect(readFileSync(join(withUnknown.out, name), "utf8")).toBe(readFileSync(join(without.out, name), "utf8"));
     }
-    const html = readFileSync(join(withUnknown.out, "index.html"), "utf8");
-    const match = html.match(/const UP="",D=(.*?);\n/s);
-    expect(match).not.toBeNull();
-    const page = JSON.parse(match![1]);
+    const page = pageOf(withUnknown.out);
     expect(page.models.map((m: any) => m.key)).not.toContain("invented-contributor-free");
     expect(page.models.map((m: any) => m.key).sort()).toEqual(["hy4-flash-free", "iceman-free"]);
+  });
+
+  it("derives the name from the model list and the family from the stage record", () => {
+    const { r, out } = build(false, {
+      public: [{ id: "invented-model-free", name: "Invented Model Free", released: today, free: true }],
+      families: { "invented-model-free": "claude" },
+      ratings: [score("invented-model-free", "building")],
+    });
+    expect(r.status, r.stderr).toBe(0);
+    expect(r.stdout).not.toContain("left out models:");
+    const page = pageOf(out);
+    const row = page.models.find((m: any) => m.key === "invented-model-free");
+    expect(row).toMatchObject({ key: "invented-model-free", name: "Invented Model", fam: "claude", free: true });
+  });
+
+  it("derives the name from a staged model id and keeps its own row", () => {
+    const { r, out } = build(false, {
+      go: { "invented-contributor-free": { free: true } },
+      families: { "invented-contributor-free": "iceman" },
+      ratings: [score("invented-contributor-free", "building")],
+    });
+    expect(r.status, r.stderr).toBe(0);
+    expect(r.stdout).not.toContain("left out models:");
+    const page = pageOf(out);
+    const row = page.models.find((m: any) => m.key === "invented-contributor-free");
+    expect(row).toMatchObject({ key: "invented-contributor-free", name: "Invented Contributor", fam: "other", free: true });
+    expect(page.models.map((m: any) => m.key)).not.toContain("invented-contributor");
+  });
+
+  it("keeps two similar invented models as separate rows", () => {
+    const { r, out } = build(false, {
+      public: [
+        { id: "invented-free", name: "Invented Free", released: today, free: true },
+        { id: "invented-contributor-free", name: "Invented Contributor Free", released: today, free: true },
+      ],
+      ratings: [score("invented-free", "building"), score("invented-contributor-free", "building")],
+    });
+    expect(r.status, r.stderr).toBe(0);
+    const page = pageOf(out);
+    const rows = Object.fromEntries(page.models.map((m: any) => [m.key, m]));
+    expect(rows["invented-free"]).toMatchObject({ name: "Invented", free: true });
+    expect(rows["invented-contributor-free"]).toMatchObject({ name: "Invented Contributor", free: true });
   });
 });

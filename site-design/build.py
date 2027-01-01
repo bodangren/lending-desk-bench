@@ -1,6 +1,6 @@
 """data.json + plans.json -> the pages, feed.xml and site-data.json. No number is typed here except list prices with a source.
 SITE_OUT: output folder (default: here). SITE_PREVIOUS: the site-data.json that is live now."""
-import base64, collections as C, datetime as dt, hashlib, json, math, os
+import base64, collections as C, datetime as dt, hashlib, json, math, os, re
 from xml.sax.saxutils import escape
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 d = json.load(open('data.json')); P = json.load(open('plans.json'))
@@ -16,13 +16,33 @@ NAME = {'sonnet': 'Claude Sonnet', 'opus': 'Claude Opus', 'haiku': 'Claude Haiku
  'minimax-m3.1-flash': 'MiniMax M3.1 Flash', 'minimax-m4': 'MiniMax M4', 'muse-ember-1.1': 'Muse Ember 1.1', 'subq-savant-1.4': 'SubQ Savant 1.4', 'subq-savant-1.4-free': 'SubQ Savant 1.4', 'beam-1.0-contributor': 'Beam 1.0', 'longcat-2.5': 'LongCat 2.5',
  'mimo-v2.6-flash': 'MiMo V2.6 Flash', 'flint-v1.1-free': 'Flint 1.1 (free offer)', 'big-pickle': 'Big Pickle (free offer)'}
 FAM = [('claude', ('sonnet', 'opus', 'haiku')), ('deepseek', ('deepseek',)), ('kimi', ('k3', 'kimi')), ('glm', ('glm',)), ('gpt', ('gpt',)), ('minimax', ('minimax',))]
+FAM_OK = {f for f, _ in FAM}
 # Free today = the public list of OpenCode holds the model at no cost. A name alone never makes a model free.
 PUB = {m['id']: m for m in d['public']}
 OFFER = {k for k, v in NAME.items() if 'free offer' in v}
 FREE = {k for k in OFFER if PUB.get(k, {}).get('free')}
 canon = lambda k: {'kimi-k3.2-flash': 'k3.2-flash'}.get(k, k)
+def stage_rec(k):
+    for source in (d.get('stages'), d.get('stage'), d.get('families'), d.get('model_families')):
+        if not isinstance(source, dict): continue
+        for x in (k, canon(k)):
+            if x in source: return source[x]
+    return None
+def has_stage(k):
+    return any(isinstance(source, dict) and any(x in source for x in (k, canon(k)))
+               for source in (d.get('stages'), d.get('stage'), d.get('families'), d.get('model_families')))
+def stage_family(k):
+    v = stage_rec(k)
+    if isinstance(v, dict): v = v.get('family')
+    return v.lower() if isinstance(v, str) and v else ''
+def stage_free(k):
+    v = stage_rec(k)
+    return bool(v.get('free')) if isinstance(v, dict) else False
+def fam(k):
+    sf = stage_family(k)
+    if sf in FAM_OK: return sf
+    return next((f for f, ps in FAM if canon(k).startswith(ps)), 'other')
 cost_id = lambda k: {'deepseek-flash': 'deepseek-v4.1-flash-1214', 'deepseek-v4.1-flash': 'deepseek-v4.1-flash-1214'}.get(canon(k), canon(k))   # DeepSeek serves both names with one model (api-docs.deepseek.com, 2026-12-31)
-fam = lambda k: next((f for f, ps in FAM if canon(k).startswith(ps)), 'other')
 G, R = d['go'], d['plan_rates']
 API = {'sonnet': R['claude']['sonnet'], 'opus': R['claude']['opus'], 'haiku': G['claude-haiku-5-5']['rates'], 'deepseek-v4.1-flash-1214': R['deepseek']['deepseek-flash'], 'deepseek-v4-pro': G['deepseek-v4-pro']['rates'],
  'glm-5.3': G['glm-5.3']['rates'], 'glm-5.4': G['glm-5.4']['rates'], 'glm-5.3-flash': G['glm-5.3-flash']['rates'], 'gpt-6-luna': G['gpt-6-luna']['rates'], 'gpt-6.3-astra': R['codex']['gpt-6.3-astra'], 'gpt-6.2-sol': R['codex']['gpt-6.2-sol'],
@@ -57,7 +77,7 @@ def plan_model(p, k):
 
 # --- cost of one accepted task
 def cost(job, k, eff, period):
-    free = k in FREE
+    free = is_free(k)
     rs = [r for r in d['runs'] if r['job'] == job and cost_id(r['key']) == cost_id(k) and (eff is None or r['effort'] == eff)]
     if period == 'before': rs = []
     ok = len(rs) if job == 'reviewing' else sum(r['result'] == 'pass' for r in rs)
@@ -81,10 +101,44 @@ EFF = {'default': 'standard effort', 'low': 'low effort', 'medium': 'medium effo
 elo = lambda v: round(1500 + ELO * v)
 # one row for the two names of one DeepSeek model, and for a model whose free offer is now part of a paid plan
 ROW = lambda k: {'deepseek-flash': 'deepseek-v4.1-flash-1214', 'subq-savant-1.4-free': 'subq-savant-1.4'}.get(k, canon(k))
+AUTO_NAME = {}
+def pub_entry(k):
+    for x in (k, ROW(k), k.removesuffix('-free'), ROW(k).removesuffix('-free')):
+        if x in PUB: return PUB[x]
+    return None
+def go_entry(k):
+    return G.get(k) or G.get(GOID.get(k, k))
+def humanized(k):
+    s = k.rsplit('/', 1)[-1]
+    s = re.sub(r'[-_]free$', '', s, flags=re.I)
+    return ' '.join(t[:1].upper() + t[1:] for t in re.split(r'[-_]+', s) if t)
+def auto_display(k, row):
+    p = pub_entry(k) or pub_entry(row)
+    if p and isinstance(p.get('name'), str) and p['name'].strip():
+        return re.sub(r'\s+Free$', '', p['name'].strip(), flags=re.I)
+    if p or go_entry(k) or go_entry(row) or has_stage(k) or has_stage(row):
+        return humanized(row)
+    return None
+def auto_free(k, row):
+    p = pub_entry(k) or pub_entry(row)
+    if p is not None: return bool(p.get('free'))
+    g = go_entry(k) or go_entry(row)
+    if g is not None: return bool(g.get('free'))
+    return stage_free(k) or stage_free(row)
+def display_name(k):
+    return NAME[k].replace(' (free offer)', '') if k in NAME else AUTO_NAME[k]
+def known_name(k):
+    return k in NAME or k in AUTO_NAME
+def is_free(k):
+    return k in FREE if k in NAME else bool(auto_free(k, k))
 UNKNOWN = set()
 def known_row(k):
     row = ROW(k)
-    if row in NAME: return row
+    if row in NAME or row in AUTO_NAME: return row
+    name = auto_display(k, row)
+    if name:
+        AUTO_NAME[row] = name
+        return row
     UNKNOWN.add(k)
     return None
 RATINGS = [r for r in d['ratings'] if known_row(r['key']) is not None]
@@ -130,10 +184,10 @@ def tasks(job, k):
 def models(rows):
     out = []
     for k, dims in scores(rows).items():
-        ws = where(k); free = k in FREE; T10 = tasks('building', k)
+        ws = where(k); free = is_free(k); T10 = tasks('building', k)
         incl = [p for p in P['included'].get(k, {}).get('plans', []) if p in SURE]
         price = 0 if free else min((PLAN[p]['price'] for p in ws if p in SURE), default=None)
-        out.append({'key': k, 'name': NAME[k].replace(' (free offer)', ''), 'fam': fam(k), 'free': free, 'ended': k in OFFER and not free, 'incl': incl, 'where': ws, 'from': price, 'dims': dims,
+        out.append({'key': k, 'name': display_name(k), 'fam': fam(k), 'free': free, 'ended': k in OFFER and not free, 'incl': incl, 'where': ws, 'from': price, 'dims': dims,
                     'tasks': None if free or not T10['by'] else T10, 'reviews': None if free else tasks('reviewing', k), 'api': None if free else T10['api']})
     return out
 M = models(RATINGS)
@@ -167,15 +221,15 @@ for p in P['plans']:
     q['budgetDate'] = d['budget_at'][:10] if p['basis'] == 'meter' else p['priceDate']
     if not p.get('payg'):
         for m in M:
-            if p['id'] in m['where'] and m['key'] in NAME: q['models'].setdefault(cost_id(m['key']), {'ten': None, 'month': None, 'n': 0, 'budget': None})
+            if p['id'] in m['where'] and known_name(m['key']): q['models'].setdefault(cost_id(m['key']), {'ten': None, 'month': None, 'n': 0, 'budget': None})
     else: pass
     std = p['std'] and q['models'].get(p['std'])
     pm = not p.get('payg') and p['std'] and plan_model(p, p['std'])
     if pm and std and std.get('month') and p['priceKind'] == 'published':   # tokens of a typical building task, as many times as the month budget pays for it
         q['volume'] = {'month': pm[1] / usd(typ, pm[0]) * sum(typ), 'cache': round(100 * typ[2] / (typ[0] + typ[2] + typ[3]))}
-    speed = [{'name': NAME[cost_id(v['key'])], 'first': round(v['first'], 1), 'lo': round(v['lo'], 1), 'hi': round(v['hi'], 1), 'tps': round(v['tps']), 'from': v['from'], 'to': v['to']}
-             for v in d.get('speed', []) if p['id'] in SPEED_PLANS.get(v['via'], ()) and cost_id(v['key']) in NAME and cost_id(v['key']) in q['models']]
-    if speed: q['speed'] = sorted(speed, key=lambda v: (cost_id(p['std'] or '') and v['name'] != NAME.get(p['std']), v['name']))
+    speed = [{'name': display_name(cost_id(v['key'])), 'first': round(v['first'], 1), 'lo': round(v['lo'], 1), 'hi': round(v['hi'], 1), 'tps': round(v['tps']), 'from': v['from'], 'to': v['to']}
+             for v in d.get('speed', []) if p['id'] in SPEED_PLANS.get(v['via'], ()) and known_name(cost_id(v['key'])) and cost_id(v['key']) in q['models']]
+    if speed: q['speed'] = sorted(speed, key=lambda v: (cost_id(p['std'] or '') and v['name'] != (display_name(p['std']) if known_name(p['std'] or '') else None), v['name']))
     plans.append(q)
 om = P['opendesign_multipliers']; wk = d['budget']['opendesign']['usd']
 mult = {'adv': om['adv'], 'src': om['src'], 'date': om['date'], 'week': wk, 'rows': [[n, m, wk / m] for n, m in om['rows']]}
@@ -225,7 +279,7 @@ atom = ''.join('<entry><title>%s: %d change%s</title><id>%s#%s</id><link href="%
 open(OUT + '/feed.xml', 'w').write('<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom"><title>%s</title><id>%s</id><link href="%s"/><link rel="self" href="%sfeed.xml"/><author><name>%s</name></author><updated>%sT00:00:00Z</updated>%s</feed>\n' % (SITE, HOME, HOME, HOME, SITE, updated, atom))
 checked = min(p['priceDate'] for p in SELL if p['id'] in SURE)
 untested = [u for u in P['untested'] if (dt.date.fromisoformat(d['today']) - dt.date.fromisoformat(u['date'])).days <= 14]   # an old price is not shown
-data = {'untested': untested, 'incl': {'src': ', '.join(sorted({v['src'] for v in P['included'].values()})), 'date': min(v['date'] for v in P['included'].values())}, 'today': d['today'], 'updated': updated, 'checked': checked, 'log': [{'date': e['date'], 'lines': e['lines'][:12]} for e in log[:3]], 'free': free_now, 'new': new, 'window': d['window'], 'models': M, 'mult': mult, 'picks': picks, 'plans': plans, 'names': {k: NAME[k] for q in plans for k in q['models']}}
+data = {'untested': untested, 'incl': {'src': ', '.join(sorted({v['src'] for v in P['included'].values()})), 'date': min(v['date'] for v in P['included'].values())}, 'today': d['today'], 'updated': updated, 'checked': checked, 'log': [{'date': e['date'], 'lines': e['lines'][:12]} for e in log[:3]], 'free': free_now, 'new': new, 'window': d['window'], 'models': M, 'mult': mult, 'picks': picks, 'plans': plans, 'names': {k: display_name(k) for q in plans for k in q['models'] if known_name(k)}}
 font = base64.b64encode(open('tools/font.woff2', 'rb').read()).decode()
 css = open('site.css').read().replace('FONT64', font); js = open('site.js').read()
 blob = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')

@@ -214,11 +214,13 @@ def nothing(c): t = (c or {}).get('text') or {}; return bool(t) and not (t.get('
 out['public'] = [{'id': m['id'], 'name': m['name'], 'released': m.get('release_date'), 'free': nothing(m.get('cost'))} for m in models if m.get('type') == 'chat']
 assert any(m['free'] for m in out['public']), 'the public model list holds no free model: the format changed'
 # --- the first day that a model was on trial here: stage history and duel dates, no other stage text
-first = {}
+first = {}; stages = {}
 def seen(route, day):
     k = key_of(route)[0]; first[k] = min(day, first.get(k, day))
 for route, v in json.load(open(CFG + '/stages.json'))['routes'].items():
+    k = key_of(route)[0]; rec = stages.setdefault(k, {'family': '', 'free': False})
+    rec['family'] = rec['family'] or v.get('family') or ''; rec['free'] = rec['free'] or bool(v.get('free'))
     for h in v.get('history', []): seen(route, h['at'][:10])
 for r in rows: seen(r['a_route'], r['created_at'][:10]); seen(r['b_route'], r['created_at'][:10])
-out['first_seen'] = first
+out['first_seen'] = first; out['stages'] = stages
 json.dump(out, open('data.json', 'w'), indent=1)
