@@ -6,13 +6,74 @@
 # the container to the host. Never prints a token.
 set -euo pipefail
 
+AGENT_TIMEOUT="${AGENT_TIMEOUT:-3600}"
+if ! [[ "$AGENT_TIMEOUT" =~ ^[1-9][0-9]*$ ]]; then
+  echo "opencode-entry: AGENT_TIMEOUT must be a positive integer number of seconds" >&2
+  exit 2
+fi
+KILL_AFTER=1
+EXPORT_TIMEOUT=$(( AGENT_TIMEOUT < 120 ? AGENT_TIMEOUT : 120 ))
+ACTIVE_PID=""
+ACTIVE_PGID=""
+
+process_group_id() {
+  local stat rest _state _ppid pgrp
+  if ! IFS= read -r stat < "/proc/$1/stat" 2>/dev/null; then
+    return 1
+  fi
+  rest="${stat##*) }"
+  read -r _state _ppid pgrp _ <<< "$rest"
+  [[ "$pgrp" =~ ^[0-9]+$ ]] || return 1
+  printf '%s\n' "$pgrp"
+}
+
+SELF_PGID="$(process_group_id "$$" 2>/dev/null || true)"
+
+kill_group() {
+  local pgid="$1"
+  [ -n "$pgid" ] || return 0
+  [ "$pgid" != "$SELF_PGID" ] || return 0
+  [ "$pgid" -gt 1 ] 2>/dev/null || return 0
+  kill -KILL -- "-$pgid" 2>/dev/null || true
+}
+
+cleanup_processes() {
+  if [ -n "${ACTIVE_PGID:-}" ]; then
+    kill_group "$ACTIVE_PGID"
+  elif [ -n "${ACTIVE_PID:-}" ]; then
+    kill -KILL "$ACTIVE_PID" 2>/dev/null || true
+  fi
+  ACTIVE_PID=""
+  ACTIVE_PGID=""
+}
+
+run_bounded() {
+  local seconds="$1"; shift
+  local pid pgid rc=0
+  set -m
+  timeout --kill-after="$KILL_AFTER" "$seconds" "$@" &
+  pid=$!
+  set +m
+  ACTIVE_PID="$pid"
+  pgid="$(process_group_id "$pid" 2>/dev/null || true)"
+  [ -n "$pgid" ] || pgid="$pid"
+  ACTIVE_PGID="$pgid"
+  wait "$pid" || rc=$?
+  ACTIVE_PID=""
+  kill_group "$ACTIVE_PGID"
+  ACTIVE_PGID=""
+  return "$rc"
+}
+
 mkdir -p /tmp /tmp/home /tmp/config /tmp/data /tmp/state /tmp/cache
 
 # 1. Read the standard input (the access-only payload) into a temporary file.
 CRED_FILE="$(mktemp /tmp/opencode-credential.XXXXXX)"
 RUNTIME_CONFIG=""
 chmod 600 "$CRED_FILE"
-trap 'rm -f "$CRED_FILE" /tmp/opencode-session-export.json; if [ -n "$RUNTIME_CONFIG" ]; then rm -f "$RUNTIME_CONFIG"; fi' EXIT
+trap 'cleanup_processes; rm -f "$CRED_FILE" /tmp/opencode-session-export.json; if [ -n "$RUNTIME_CONFIG" ]; then rm -f "$RUNTIME_CONFIG"; fi' EXIT
+trap 'cleanup_processes; exit 130' INT
+trap 'cleanup_processes; exit 143' TERM
 cat > "$CRED_FILE"
 PAYLOAD_KIND="$(CREDENTIAL_FILE="$CRED_FILE" node -e '
 const fs = require("node:fs");
@@ -91,12 +152,26 @@ MODEL_REF="$(CONFIG_PATH="$OPENCODE_CONFIG_PATH" node -e 'console.log(JSON.parse
 # timeout wraps only the agent run; the export step below still runs after a
 # timeout kill, because the session row exists from the start.
 RUN_RC=0
-timeout "${AGENT_TIMEOUT:-3600}" opencode run --standalone --format json --auto --model "$MODEL_REF" "$PROMPT" </dev/null || RUN_RC=$?
+RUN_STARTED=$(date +%s)
+run_bounded "$AGENT_TIMEOUT" opencode run --standalone --format json --auto --model "$MODEL_REF" "$PROMPT" </dev/null || RUN_RC=$?
+if [ "$RUN_RC" -eq 137 ] && [ $(( $(date +%s) - RUN_STARTED )) -ge "$AGENT_TIMEOUT" ]; then
+  RUN_RC=124
+fi
+
+export_failed() {
+  echo "opencode-entry: $1" >&2
+  if [ "$RUN_RC" -ne 0 ]; then
+    exit "$RUN_RC"
+  fi
+  exit 1
+}
 
 # 4. The event stream above is the run's artifacts/session.json on the host.
 # 5. List the sessions; the export needs exactly one session row.
-SESSION_LIST="$(opencode session list)"
-SESSION_ID="$(SESSION_LIST="$SESSION_LIST" node -e '
+if ! SESSION_LIST="$(run_bounded "$EXPORT_TIMEOUT" opencode session list)"; then
+  export_failed "session list failed or timed out"
+fi
+if ! SESSION_ID="$(SESSION_LIST="$SESSION_LIST" node -e '
 const rows = [];
 let raw = process.env.SESSION_LIST || "";
 let parsed = null;
@@ -119,12 +194,18 @@ if (rows.length !== 1) {
 const id = rows[0] && (rows[0].id ?? rows[0].sessionID ?? "");
 if (!id) { console.error("opencode-entry: the session row has no session ID"); process.exit(1); }
 process.stdout.write(String(id));
-')"
+')"; then
+  export_failed "session ID resolution failed"
+fi
 # 6. Export the session. The export can be larger than one pipe write, so it
 #    lands in the candidate mount. The runner moves it to the run artifacts and
 #    removes it from the candidate before the candidate contract settles.
 EXPORT_PATH="/workspace/.opencode-session-export.json"
-opencode session export "$SESSION_ID" > "$EXPORT_PATH"
+rm -f "$EXPORT_PATH"
+if ! run_bounded "$EXPORT_TIMEOUT" opencode session export "$SESSION_ID" > "$EXPORT_PATH"; then
+  rm -f "$EXPORT_PATH"
+  export_failed "session export failed or timed out"
+fi
 # 7. Print a size-safe marker block. The export itself travels through the
 #    candidate mount, not through this pipe.
 printf '%s\n' '--- opencode-session-export-begin ---'

@@ -1228,6 +1228,7 @@ fs.writeFileSync(process.env.CONFIG_TMP, JSON.stringify(config, null, 2) + "\n")
     --env OPENCODE_DISABLE_CLAUDE_CODE_SKILLS=1
     --env OPENCODE_DISABLE_AUTOUPDATE=1
     --env OPENCODE_DISABLE_MODELS_FETCH=1
+    --env "AGENT_TIMEOUT=${AGENT_TIMEOUT:-3600}"
     --workdir /workspace
     "$opencode_image"
     /entry/opencode-entry.sh)
