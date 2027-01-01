@@ -24,7 +24,7 @@
 # BENCH_DAILY_NOTIFY_LIVE, BENCH_DAILY_ROUTES_CONFIG,
 # BENCH_DAILY_PLAN_STATUS_CMD, BENCH_DAILY_RA_QUOTA_BIN,
 # BENCH_DAILY_CHECK_NOW, BENCH_DAILY_PLAN_MODE, BENCH_DAILY_OPENCODE_CONFIG,
-# and BENCH_DAILY_PROVIDER_PROBE_CMD.
+# BENCH_DAILY_ROUTE_PREFLIGHT_TIMEOUT_S, and BENCH_DAILY_PROVIDER_PROBE_CMD.
 # BENCH_DAILY_NOTIFY_CMD names an executable. The job
 # runs it with the notice line as its only argument. Without it, the real send
 # runs only in the timer unit (the cgroup file holds lending-desk-daily.service)
@@ -1448,10 +1448,41 @@ try {
 ' "$ROUTES_CONFIG" "$route" 2>/dev/null
 }
 
+# ---- Route preflight (live plan mode) -------------------------------------------
+# One route preflight runs before the first batch of a chosen route. Exit 0 is a
+# verified response. The route exits 41, 49, 50 and the timeout exit stay in the
+# selection loop with the route excluded. Any other exit is a harness failure.
+record_preflight_fault() {
+  local cause="$1"
+  [ -f "$RECORD" ] || return 1
+  if ! node -e '
+const fs = require("node:fs");
+const rec = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
+const faults = Array.isArray(rec.faults) ? rec.faults.slice() : [];
+const entry = {
+  model: process.argv[4] || rec.model || null,
+  route: process.argv[5] || rec.route || null,
+  plan: process.argv[6] || rec.plan || null,
+  reason: process.argv[3],
+  run_ids: [],
+  runner_exit: null,
+};
+const last = faults.length - 1;
+const same = last >= 0 && faults[last].model === entry.model
+  && faults[last].route === entry.route && faults[last].plan === entry.plan;
+if (same) faults[last] = entry; else faults.push(entry);
+rec.faults = faults;
+fs.writeFileSync(process.argv[2], JSON.stringify(rec, null, 2) + "\n");
+' "$RECORD" "$RECORD_TMP" "$cause" "$MODEL" "$ROUTE" "$PLAN"; then
+    return 1
+  fi
+  mv "$RECORD_TMP" "$RECORD"
+}
+
 # ---- Same-day faults -------------------------------------------------------------
 # A faulted route and plan stay out for the rest of the day. The picker also
 # reads the day record faults; this keeps a selector seam from repeating one.
-if [ "$LIST_MODE" = "1" ] && [ -f "$RECORD" ]; then
+if [ -f "$RECORD" ] && { [ "$LIST_MODE" = "1" ] || [ "$PLAN_MODE" = "1" ]; }; then
   while IFS=$'\t' read -r _fault_model _fault_route _fault_plan; do
     [ -n "$_fault_model" ] || [ -n "$_fault_route" ] || continue
     if [ "$PLAN_MODE" = "1" ] && [ -n "$_fault_route" ]; then
@@ -1670,6 +1701,45 @@ pick.go_guard_stop = null;
 if (process.argv[3] === "1") pick.models = [];
 fs.writeFileSync(process.argv[2], JSON.stringify(pick, null, 2) + "\n");
 ' "$PICK_OUT" "$RECORD_TMP" "$LIST_MODE" && mv "$RECORD_TMP" "$RECORD"
+  fi
+
+  # ---- Route preflight (live plan mode) ------------------------------------------
+  if [ "$PLAN_MODE" -eq 1 ] && [ -n "$ROUTE" ] && [ "$DRY_RUN" != "1" ] && [ "$GO_FROZEN" != "1" ]; then
+    PREFLIGHT_RC=0
+    timeout -k 5 "${BENCH_DAILY_ROUTE_PREFLIGHT_TIMEOUT_S:-15}" "$H/route-preflight.sh" "$ROUTE" >/dev/null 2>&1 || PREFLIGHT_RC=$?
+    if [ "$PREFLIGHT_RC" -ne 0 ]; then
+      PREFLIGHT_CAUSE=""
+      case "$PREFLIGHT_RC" in
+        41) PREFLIGHT_CAUSE="HTTP 401" ;;
+        49) PREFLIGHT_CAUSE="HTTP 429" ;;
+        50) PREFLIGHT_CAUSE="no answer or timeout" ;;
+        124|137) PREFLIGHT_CAUSE="timeout" ;;
+      esac
+      if [ -n "$PREFLIGHT_CAUSE" ]; then
+        if ! record_preflight_fault "$PREFLIGHT_CAUSE"; then
+          daily_fail "preflight: route=$ROUTE cannot write the fault record"
+          echo "DAILY PUBLISH none"
+          if [ "$LIST_MODE" = "1" ]; then send_notice 1; fi
+          echo "DAILY END $(date -Is)"
+          exit 2
+        fi
+        case ",$EXCLUDED_ROUTES," in
+          *",$ROUTE,"*) ;;
+          *) EXCLUDED_ROUTES="${EXCLUDED_ROUTES:+$EXCLUDED_ROUTES,}$ROUTE" ;;
+        esac
+        daily_fail "preflight: route=$ROUTE cause=$PREFLIGHT_CAUSE"
+        echo "DAILY FAULT route=$ROUTE plan=$PLAN model=$MODEL reason=$PREFLIGHT_CAUSE"
+        echo "DAILY PUBLISH none"
+        send_notice 1
+        NOTICE_SENT=0
+        continue
+      fi
+      daily_fail "preflight: harness error route=$ROUTE exit=$PREFLIGHT_RC"
+      echo "DAILY PUBLISH none"
+      if [ "$LIST_MODE" = "1" ]; then send_notice 1; fi
+      echo "DAILY END $(date -Is)"
+      exit 1
+    fi
   fi
 
   # ---- Pre-batch post steps (D12 steps 1 to 3) ----------------------------------

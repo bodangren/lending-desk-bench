@@ -257,6 +257,7 @@ function makeCronFixture(): CronFixture {
   for (const name of ["daily-pick.ts", "provider-readiness.ts", "provider-capabilities.ts", "go-cost.ts", "candidate-contract.ts", "package.json", "toolchain.sh", "go-catalog.ts", "provenance.ts"])
     symlinkSync(join(HARNESS, name), join(repo, "harness", name));
   symlinkSync(join(HARNESS, "node_modules"), join(repo, "harness/node_modules"));
+  script(join(repo, "harness/route-preflight.sh"), "#!/usr/bin/env bash\nexit 0\n");
   script(join(repo, "harness/watch-catalog.py"), WATCH_STUB);
   script(join(repo, "harness/export-evidence.py"), EXPORT_EVIDENCE_STUB);
   writeFileSync(join(repo, "harness/export-site-data.py"), EXPORT_SITE_STUB, { mode: 0o755 });
