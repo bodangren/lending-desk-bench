@@ -214,6 +214,9 @@ describe("the exact route on the site", () => {
     expect(card).not.toBeNull();
     expect(subs.textOf(card)).toContain(ROUTE);
     expect(subs.textOf(card)).toContain("3 passes, 2 Jan");
+    expect(subs.textOf(card)).toContain("Not tested yet.");
+    expect(subs.textOf(card)).toContain("$14 a week");
+    expect(render("scores", page).text()).toContain("Not tested yet.");
     expect(subs.textOf(card)).toContain("Price not confirmed");
     expect(subs.textOf(card)).not.toContain("tasks for $10");
   });
