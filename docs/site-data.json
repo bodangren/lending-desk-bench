@@ -1,6 +1,6 @@
 {
  "updated": "2027-01-02",
- "digest": "29ab5217caf3521656615c685d14fcf7666c9b8f727cc2b4d379e19ddcb340b5",
+ "digest": "eeadf1b54be0c30c1a6a1bdb565db19b457f052a1664d173e356149a9168af57",
  "numbers": {
   "score": {
    "DeepSeek V4.1 Flash, building": 1629,
@@ -42,15 +42,18 @@
    "MiMo V2.6 Flash, reviewing": 1589
   },
   "tasks": {
-   "DeepSeek V4.1 Flash in OpenCode Go": 690,
-   "DeepSeek V4.1 Flash in OpenCode Go Plus": 350,
-   "DeepSeek V4.1 Flash in OpenDesign Go": 450,
-   "DeepSeek V4.1 Flash in OpenKodo Lite": 570,
-   "DeepSeek V4.1 Flash in OpenKodo Pro": 700,
+   "DeepSeek V4.1 Flash in OpenCode Go": 850,
+   "DeepSeek V4.1 Flash in OpenCode Go Plus": 430,
+   "DeepSeek V4.1 Flash in OpenDesign Go": 550,
+   "DeepSeek V4.1 Flash in OpenKodo Lite": 700,
+   "DeepSeek V4.1 Flash in OpenKodo Pro": 860,
    "Claude Sonnet in Claude Ultra": 180,
    "Claude Haiku in OpenCode Go": 22,
    "Claude Haiku in OpenCode Go Plus": 22,
    "Claude Haiku in OpenKodo Pro": 37,
+   "Muse Ember 1.1 in OpenCode Go": 3600,
+   "Muse Ember 1.1 in OpenCode Go Plus": 3600,
+   "Muse Ember 1.1 in OpenKodo Pro": 1200,
    "GPT-6 Luna in OpenCode Go": 350,
    "GPT-6 Luna in OpenCode Go Plus": 350,
    "Kimi K3.2 Flash in OpenCode Go": 31,
@@ -58,10 +61,12 @@
    "Kimi K3.2 Flash in OpenDesign Go": 190,
    "Kimi K3.2 Flash in OpenKodo Lite": 85,
    "Kimi K3.2 Flash in OpenKodo Pro": 110,
-   "Hy4 Flash in OpenCode Go": 1300,
-   "Hy4 Flash in OpenCode Go Plus": 640,
-   "Hy4 Flash in OpenKodo Lite": 130,
-   "Hy4 Flash in OpenKodo Pro": 130
+   "Hy4 Flash in OpenCode Go": 1700,
+   "Hy4 Flash in OpenCode Go Plus": 830,
+   "Hy4 Flash in OpenKodo Lite": 170,
+   "Hy4 Flash in OpenKodo Pro": 170,
+   "MiMo V2.6 Flash in OpenCode Go": 1200,
+   "MiMo V2.6 Flash in OpenCode Go Plus": 580
   },
   "price": {
    "OpenCode Go": 10,
@@ -133,7 +138,21 @@
     "DeepSeek V4.1 Flash in OpenCode Go Plus: tasks for $10 about 350, was about 340",
     "DeepSeek V4.1 Flash in OpenDesign Go: tasks for $10 about 450, was about 440",
     "DeepSeek V4.1 Flash in OpenKodo Lite: tasks for $10 about 570, was about 550",
-    "DeepSeek V4.1 Flash in OpenKodo Pro: tasks for $10 about 700, was about 670"
+    "DeepSeek V4.1 Flash in OpenKodo Pro: tasks for $10 about 700, was about 670",
+    "DeepSeek V4.1 Flash in OpenCode Go: tasks for $10 about 850, was about 690",
+    "DeepSeek V4.1 Flash in OpenCode Go Plus: tasks for $10 about 430, was about 350",
+    "DeepSeek V4.1 Flash in OpenDesign Go: tasks for $10 about 550, was about 450",
+    "DeepSeek V4.1 Flash in OpenKodo Lite: tasks for $10 about 700, was about 570",
+    "DeepSeek V4.1 Flash in OpenKodo Pro: tasks for $10 about 860, was about 700",
+    "Hy4 Flash in OpenCode Go: tasks for $10 about 1,700, was about 1,300",
+    "Hy4 Flash in OpenCode Go Plus: tasks for $10 about 830, was about 640",
+    "Hy4 Flash in OpenKodo Lite: tasks for $10 about 170, was about 130",
+    "Hy4 Flash in OpenKodo Pro: tasks for $10 about 170, was about 130",
+    "MiMo V2.6 Flash in OpenCode Go: tasks for $10 now about 1,200",
+    "MiMo V2.6 Flash in OpenCode Go Plus: tasks for $10 now about 580",
+    "Muse Ember 1.1 in OpenCode Go: tasks for $10 now about 3,600",
+    "Muse Ember 1.1 in OpenCode Go Plus: tasks for $10 now about 3,600",
+    "Muse Ember 1.1 in OpenKodo Pro: tasks for $10 now about 1,200"
    ]
   },
   {

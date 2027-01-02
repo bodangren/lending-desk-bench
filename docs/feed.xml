@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom"><title>What a Task Costs</title><id>https://bodangren.github.io/what-a-task-costs/</id><link href="https://bodangren.github.io/what-a-task-costs/"/><link rel="self" href="https://bodangren.github.io/what-a-task-costs/feed.xml"/><author><name>What a Task Costs</name></author><updated>2027-01-02T00:00:00Z</updated><entry><title>2027-01-02: 45 changes</title><id>https://bodangren.github.io/what-a-task-costs/#2027-01-02</id><link href="https://bodangren.github.io/what-a-task-costs/"/><updated>2027-01-02T00:00:00Z</updated><content type="text">Free in OpenCode now: MiMo V2.6 Flash
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom"><title>What a Task Costs</title><id>https://bodangren.github.io/what-a-task-costs/</id><link href="https://bodangren.github.io/what-a-task-costs/"/><link rel="self" href="https://bodangren.github.io/what-a-task-costs/feed.xml"/><author><name>What a Task Costs</name></author><updated>2027-01-02T00:00:00Z</updated><entry><title>2027-01-02: 59 changes</title><id>https://bodangren.github.io/what-a-task-costs/#2027-01-02</id><link href="https://bodangren.github.io/what-a-task-costs/"/><updated>2027-01-02T00:00:00Z</updated><content type="text">Free in OpenCode now: MiMo V2.6 Flash
 No longer free in OpenCode: MiMo-V2.6-Flash
 Beam 1.0, reviewing: score 1521, was 1532
 Claude Haiku, building: score 1548, was 1549
@@ -42,7 +42,21 @@ DeepSeek V4.1 Flash in OpenCode Go: tasks for $10 about 690, was about 670
 DeepSeek V4.1 Flash in OpenCode Go Plus: tasks for $10 about 350, was about 340
 DeepSeek V4.1 Flash in OpenDesign Go: tasks for $10 about 450, was about 440
 DeepSeek V4.1 Flash in OpenKodo Lite: tasks for $10 about 570, was about 550
-DeepSeek V4.1 Flash in OpenKodo Pro: tasks for $10 about 700, was about 670</content></entry><entry><title>2027-01-01: 42 changes</title><id>https://bodangren.github.io/what-a-task-costs/#2027-01-01</id><link href="https://bodangren.github.io/what-a-task-costs/"/><updated>2027-01-01T00:00:00Z</updated><content type="text">Beam 1.0, building: score 1477, was 1476
+DeepSeek V4.1 Flash in OpenKodo Pro: tasks for $10 about 700, was about 670
+DeepSeek V4.1 Flash in OpenCode Go: tasks for $10 about 850, was about 690
+DeepSeek V4.1 Flash in OpenCode Go Plus: tasks for $10 about 430, was about 350
+DeepSeek V4.1 Flash in OpenDesign Go: tasks for $10 about 550, was about 450
+DeepSeek V4.1 Flash in OpenKodo Lite: tasks for $10 about 700, was about 570
+DeepSeek V4.1 Flash in OpenKodo Pro: tasks for $10 about 860, was about 700
+Hy4 Flash in OpenCode Go: tasks for $10 about 1,700, was about 1,300
+Hy4 Flash in OpenCode Go Plus: tasks for $10 about 830, was about 640
+Hy4 Flash in OpenKodo Lite: tasks for $10 about 170, was about 130
+Hy4 Flash in OpenKodo Pro: tasks for $10 about 170, was about 130
+MiMo V2.6 Flash in OpenCode Go: tasks for $10 now about 1,200
+MiMo V2.6 Flash in OpenCode Go Plus: tasks for $10 now about 580
+Muse Ember 1.1 in OpenCode Go: tasks for $10 now about 3,600
+Muse Ember 1.1 in OpenCode Go Plus: tasks for $10 now about 3,600
+Muse Ember 1.1 in OpenKodo Pro: tasks for $10 now about 1,200</content></entry><entry><title>2027-01-01: 42 changes</title><id>https://bodangren.github.io/what-a-task-costs/#2027-01-01</id><link href="https://bodangren.github.io/what-a-task-costs/"/><updated>2027-01-01T00:00:00Z</updated><content type="text">Beam 1.0, building: score 1477, was 1476
 Beam 1.0, reviewing: score 1532, was 1528
 Claude Haiku, building: score 1549, was 1552
 Claude Opus, reviewing: score 1519, was 1518
