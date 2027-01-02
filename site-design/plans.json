@@ -289,7 +289,7 @@
    "std": null,
    "limits": [
     ["5 hours", "Starts with the first request"],
-    ["Week", "Resets on Monday at midnight"],
+    ["Week", "Weekly allowance by tier"],
     ["Month", "20,000 to 500,000 Agent Fuel Points by tier"]
    ],
    "first": "For text models, the first limit you reach stops plan usage.",

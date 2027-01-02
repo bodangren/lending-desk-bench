@@ -32,6 +32,7 @@ const goNames = [
 ];
 
 type Extra = {
+  route_work?: Record<string, { pass: number; n: number; from: string; to: string }>;
   routes?: string[];
   runs?: any[];
   budget?: Record<string, any>;
@@ -85,6 +86,7 @@ function data(extra: Extra = {}): any {
     ],
     ratings, first_seen: {}, tested: {}, close: {}, task_time: {}, speed: [],
     routes: extra.routes ?? [ROUTE],
+    route_work: extra.route_work,
     runs: extra.runs ?? sharedRuns(),
     records,
   };
@@ -219,6 +221,13 @@ describe("the exact route on the site", () => {
     expect(render("scores", page).text()).toContain("Not tested yet.");
     expect(subs.textOf(card)).toContain("Price not confirmed");
     expect(subs.textOf(card)).not.toContain("tasks for $10");
+  });
+
+  it("counts recorded outcomes separately from runs with a measured cost", () => {
+    const work = { pass: 139, n: 150, from: "2026-12-17", to: "2027-01-02" };
+    const { r, out } = build({ route_work: { [ROUTE]: work } });
+    expect(r.status, r.stderr).toBe(0);
+    expect(model(pageOf(out), KEY).work).toEqual(work);
   });
 
   it("leaves the row out when the registry does not hold the route", () => {

@@ -236,6 +236,8 @@ by = {m['key']: m for m in M}
 # a score of another plan. The row stays until the registry holds the route and
 # plans.json holds the plan.
 def work_of(route):
+    if 'route_work' in d:
+        return d['route_work'].get(route)
     rs = [r for r in d.get('runs', ()) if r.get('route') == route]
     if not rs: return None
     return {'pass': sum(r.get('result') == 'pass' for r in rs), 'n': len(rs),

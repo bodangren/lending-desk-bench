@@ -5,6 +5,7 @@ H = os.path.expanduser('~'); Q = H + '/.local/state/ra-quota'; CFG = H + '/.conf
 JOBS = os.environ['PICKER_JOBS']   # the folder that holds costorder.py
 os.chdir(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, '../harness')
 import duel_ratings as D
+import routes as REG
 
 WEEK_FROM = '2026-12-25'
 TODAY = dt.date.today().isoformat()
@@ -62,6 +63,18 @@ sql = """select r.role,r.route,r.result,date(r.started_at,'+7 hours'),c.calls,c.
 runs = [{'role': a, 'job': JOB.get(a), 'key': key_of(b)[0], 'effort': key_of(b)[1], 'result': x, 'date': d, 'calls': n, 'tok': [i, u, cr, cw], 'route': b}
         for a, b, x, d, n, i, u, cr, cw in o.execute(sql)]
 out['runs'] = [r for r in runs if r['job']]
+# Count decisions even when the meter has no cost record. Keep the provider
+# and model together. Effort variants belong to the same subscription route.
+out['route_work'] = {}
+for route in REG.EXACT:
+    passed, total, first, last = o.execute("""
+        select sum(result='pass'), count(*), min(date(started_at,'+7 hours')),
+               max(date(started_at,'+7 hours'))
+        from runs where (route=? or substr(route,1,instr(route,'#')-1)=?)
+        and result in ('pass','fail','timeout')
+    """, (route, route)).fetchone()
+    if total:
+        out['route_work'][route] = {'pass': passed, 'n': total, 'from': first, 'to': last}
 sys.path.insert(0, JOBS)
 import costorder
 K = ('input', 'output', 'cache_read', 'cache_write')
