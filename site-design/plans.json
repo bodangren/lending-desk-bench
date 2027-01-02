@@ -235,6 +235,70 @@
    "note": ""
   },
   {
+   "id": "minimax",
+   "name": "MiniMax China",
+   "price": 0,
+   "priceKind": "unconfirmed",
+   "priceDate": "2027-01-02",
+   "src": "platform.minimaxi.com/docs/m-plan/token-plan-notice",
+   "budgetKind": "measured",
+   "basis": "meter",
+   "meter": "minimax-cn-coding-plan",
+   "std": "deepseek-flash",
+   "limits": [
+    ["5 hours", "Applies to some models and legacy plans"],
+    ["Week", "Shared across tools and models"]
+   ],
+   "first": "On M Plan, DeepSeek V4.1 Flash uses only the weekly allowance. Legacy Token Plan limits can differ.",
+   "data": {"train": "MiniMax may train on de-identified inputs and outputs. You can withdraw consent.", "keep": "MiniMax keeps personal information as needed for its stated purposes. It gives no fixed period for prompts.", "src": "platform.minimaxi.com/zh/protocol/privacy-policy", "date": "2027-01-02"},
+   "limitKind": "published",
+   "limitSrc": "platform.minimaxi.com/docs/m-plan/faq",
+   "note": "MiniMax lets existing Token Plan subscribers renew at their original price. The meter measures our subscription."
+  },
+  {
+   "id": "kimi",
+   "name": "Kimi Code",
+   "price": 0,
+   "priceKind": "unconfirmed",
+   "priceDate": "2027-01-02",
+   "src": "www.kimi.com/en/help/membership/membership-pricing",
+   "budgetKind": "measured",
+   "basis": "meter",
+   "meter": "kimi-for-coding",
+   "std": "kimi-for-coding",
+   "limits": [
+    ["5 hours", "Rolling usage limit"],
+    ["Month", "Shared membership credits"]
+   ],
+   "first": "Heavy use can exhaust the five-hour allowance before the monthly credits run out.",
+   "data": {"train": "The membership guide does not specify training use.", "keep": "The membership guide gives no retention period for prompts.", "src": "www.kimi.com/code/docs/en/kimi-code/membership", "date": "2027-01-02"},
+   "limitKind": "published",
+   "limitSrc": "www.kimi.com/code/docs/en/kimi-code/membership",
+   "note": "Kimi removed the weekly limit. The meter reflects our recorded usage."
+  },
+  {
+   "id": "ark",
+   "name": "Volcengine Ark Agent Plan",
+   "price": 0,
+   "priceKind": "unconfirmed",
+   "priceDate": "2027-01-02",
+   "src": "www.volcengine.com/docs/82379/2366394",
+   "budgetKind": "none",
+   "basis": "none",
+   "meter": "ark-agent",
+   "std": null,
+   "limits": [
+    ["5 hours", "Starts with the first request"],
+    ["Week", "Resets on Monday at midnight"],
+    ["Month", "20,000 to 500,000 Agent Fuel Points by tier"]
+   ],
+   "first": "For text models, the first limit you reach stops plan usage.",
+   "data": {"train": "The plan overview does not specify training use.", "keep": "The plan overview gives no retention period for prompts.", "src": "www.volcengine.com/docs/82379/2366394", "date": "2027-01-02"},
+   "limitKind": "published",
+   "limitSrc": "www.volcengine.com/docs/82379/2366394",
+   "note": "Personal plans cost 40, 200, 500 or 1,000 yuan per month."
+  },
+  {
    "id": "deepseek",
    "name": "DeepSeek API",
    "price": 0,
