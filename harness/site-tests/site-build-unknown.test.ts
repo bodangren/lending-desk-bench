@@ -83,7 +83,7 @@ function build(unknown: boolean, extra: Extra = {}) {
   const root = mkdtempSync(join(BOX, unknown ? "with-" : "without-"));
   const src = join(root, "site-design"), out = join(root, "out");
   mkdirSync(join(src, "tools"), { recursive: true });
-  for (const f of ["build.py", "site.css", "site.js"]) copyFileSync(join(SRC, f), join(src, f));
+  for (const f of ["build.py", "site.css", "site.js", "routes.py"]) copyFileSync(join(SRC, f), join(src, f));
   copyFileSync(join(SRC, "tools", "font.woff2"), join(src, "tools", "font.woff2"));
   writeFileSync(join(src, "plans.json"), JSON.stringify(plans(extra)));
   writeFileSync(join(src, "data.json"), JSON.stringify(data(unknown, extra)));

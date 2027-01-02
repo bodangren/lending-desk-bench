@@ -59,7 +59,7 @@ sql = """select r.role,r.route,r.result,date(r.started_at,'+7 hours'),c.calls,c.
  from runs r join k.run_cost c on c.run_id=r.id and c.route=r.route join k.run_check v on v.run_id=r.id and v.ran_on=r.route
  where v.state='checked' and v.owned_calls>0 and v.other_calls=0 and v.left_pick=0 and r.result in ('pass','fail','timeout')
  and substr(coalesce(r.notes,''),1,9)<>'inferred:'"""
-runs = [{'role': a, 'job': JOB.get(a), 'key': key_of(b)[0], 'effort': key_of(b)[1], 'result': x, 'date': d, 'calls': n, 'tok': [i, u, cr, cw]}
+runs = [{'role': a, 'job': JOB.get(a), 'key': key_of(b)[0], 'effort': key_of(b)[1], 'result': x, 'date': d, 'calls': n, 'tok': [i, u, cr, cw], 'route': b}
         for a, b, x, d, n, i, u, cr, cw in o.execute(sql)]
 out['runs'] = [r for r in runs if r['job']]
 sys.path.insert(0, JOBS)
@@ -224,4 +224,7 @@ for route, v in json.load(open(CFG + '/stages.json'))['routes'].items():
     for h in v.get('history', []): seen(route, h['at'][:10])
 for r in rows: seen(r['a_route'], r['created_at'][:10]); seen(r['b_route'], r['created_at'][:10])
 out['first_seen'] = first; out['stages'] = stages
+# --- the routes we may run, from the route registry of ra-quota (read-only). The
+# registry decides which routes the site may show.
+out['routes'] = json.load(open(CFG + '/routes.json')).get('allowedRoutes', [])
 json.dump(out, open('data.json', 'w'), indent=1)

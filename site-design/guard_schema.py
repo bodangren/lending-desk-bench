@@ -84,11 +84,16 @@ def schema(plan_ids):
              'time': Obj({'x': Num(0, 100), 'lo': Num(0, 100), 'hi': Num(0, 100), 'n': count})}
     dim = Obj(dict(score, more=Lst(Obj(score, optional=('via', 'to', 'time')))), optional=('via', 'to', 'time'))
     tasks = Obj({'n': count, 'firm': Bool(), 'api': Opt(amount), 'by': Map(plan, amount), 'best': Opt(plan)})
+    # One exact route of a paid plan: its own row and its own work. A score of
+    # another plan never fills this row.
+    route = Str(r'[A-Za-z0-9][A-Za-z0-9._/:\-]{0,120}')
+    work = Obj({'pass': count, 'n': count, 'from': Str(DATE), 'to': Str(DATE)})
     model = Obj({'key': Str(MODEL), 'name': Str(), 'fam': one_of(FAMILIES), 'free': Bool(),
                  'where': Lst(plan), 'from': Opt(amount),                  # null: no plan with a confirmed price
                  'dims': Map('|'.join(JOBS), dim),
                  'ended': Bool(), 'offer': Bool(), 'incl': Lst(plan),          # a free offer that ended; plans that hold it at no charge
-                 'tasks': Opt(tasks), 'reviews': Opt(tasks), 'api': Opt(amount)}, optional=('offer',))   # null: free or not measured
+                 'tasks': Opt(tasks), 'reviews': Opt(tasks), 'api': Opt(amount),
+                 'route': route, 'work': work}, optional=('offer', 'route', 'work'))   # null: free or not measured
     pick = Obj({'key': Str(MODEL), 'alt': Opt(Str(MODEL)), 'dear': Str(MODEL), 'unit': one_of(('tasks', 'reviews'))})
     in_plan = Obj({'ten': Opt(amount), 'month': Opt(amount), 'n': count, 'budget': Opt(amount)},
                   optional=('month', 'budget'))                               # pay as you go has neither

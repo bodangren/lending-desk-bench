@@ -3,6 +3,7 @@ SITE_OUT: output folder (default: here). SITE_PREVIOUS: the site-data.json that 
 import base64, collections as C, datetime as dt, hashlib, json, math, os, re
 from xml.sax.saxutils import escape
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
+import routes as REG
 d = json.load(open('data.json')); P = json.load(open('plans.json'))
 SITE = 'What a Task Costs'
 HOME = 'https://bodangren.github.io/what-a-task-costs/'
@@ -14,6 +15,7 @@ NAME = {'sonnet': 'Claude Sonnet', 'opus': 'Claude Opus', 'haiku': 'Claude Haiku
  'deepseek-v4.1-flash-eco-1214': 'DeepSeek V4.1 Flash Eco', 'deepseek-v4.1-flash-economy': 'DeepSeek V4.1 Flash Economy', 'deepseek-v4-pro': 'DeepSeek V4 Pro', 'glm-5.3': 'GLM-5.3', 'glm-5.4': 'GLM-5.4', 'glm-5.3-flash': 'GLM-5.3 Flash',
  'gpt-6-luna': 'GPT-6 Luna', 'gpt-6.3-astra': 'GPT-6.3 Astra', 'gpt-6.2-sol': 'GPT-6.2 Sol', 'hy4-flash-free': 'Hy4.1 Flash (free offer)', 'hy4-flash': 'Hy4 Flash', 'iceman-free': 'Iceman (free offer)', 'k3.2-flash': 'Kimi K3.2 Flash', 'kimi-for-coding': 'Kimi for Coding',
  'minimax-m3.1-flash': 'MiniMax M3.1 Flash', 'minimax-m4': 'MiniMax M4', 'muse-ember-1.1': 'Muse Ember 1.1', 'subq-savant-1.4': 'SubQ Savant 1.4', 'subq-savant-1.4-free': 'SubQ Savant 1.4', 'beam-1.0-contributor': 'Beam 1.0', 'longcat-2.5': 'LongCat 2.5',
+ 'deepseek-flash-minimax': 'DeepSeek Flash (MiniMax Coding Plan)',
  'mimo-v2.6-flash': 'MiMo V2.6 Flash', 'flint-v1.1-free': 'Flint 1.1 (free offer)', 'big-pickle': 'Big Pickle (free offer)'}
 FAM = [('claude', ('sonnet', 'opus', 'haiku')), ('deepseek', ('deepseek',)), ('kimi', ('k3', 'kimi')), ('glm', ('glm',)), ('gpt', ('gpt',)), ('minimax', ('minimax',))]
 FAM_OK = {f for f, _ in FAM} | {'other'}
@@ -49,6 +51,16 @@ def stage_free(k):
     v = stage_rec(k)
     return v.get('free') is True if isinstance(v, dict) else False
 cost_id = lambda k: {'deepseek-flash': 'deepseek-v4.1-flash-1214', 'deepseek-v4.1-flash': 'deepseek-v4.1-flash-1214'}.get(canon(k), canon(k))   # DeepSeek serves both names with one model (api-docs.deepseek.com, 2026-12-31)
+# --- the exact routes of a paid plan: one row each, and no borrowed model
+EXACT_KEY = {spec['key']: route for route, spec in REG.EXACT.items()}              # row key -> its route
+METER_NAME = {spec['key']: spec['meter'] for spec in REG.EXACT.values()}           # row key -> the name of the meter
+EXACT_SHARED = {s['plan']: cost_id(s['meter']) for s in REG.EXACT.values()}        # the shared model its route duplicates
+for _route, _spec in sorted(REG.EXACT.items()):
+    assert _spec['plan'] in REG.site_plans(REG.route_plan(_route, REG.ROUTE_TO_PLAN) or ''), (_route, _spec)
+def carries(p, k, pm):
+    """A plan that charges the model k. An exact plan never charges the shared
+    model of its own route: that row belongs to the other plans."""
+    return bool(pm) and EXACT_SHARED.get(p['id']) != cost_id(k)
 G, R = d['go'], d['plan_rates']
 API = {'sonnet': R['claude']['sonnet'], 'opus': R['claude']['opus'], 'haiku': G['claude-haiku-5-5']['rates'], 'deepseek-v4.1-flash-1214': R['deepseek']['deepseek-flash'], 'deepseek-v4-pro': G['deepseek-v4-pro']['rates'],
  'glm-5.3': G['glm-5.3']['rates'], 'glm-5.4': G['glm-5.4']['rates'], 'glm-5.3-flash': G['glm-5.3-flash']['rates'], 'gpt-6-luna': G['gpt-6-luna']['rates'], 'gpt-6.3-astra': R['codex']['gpt-6.3-astra'], 'gpt-6.2-sol': R['codex']['gpt-6.2-sol'],
@@ -74,17 +86,24 @@ def plan_model(p, k):
         return g['rates'], g['allow'][p['tier']]
     if b == 'kodo': return (API[k], p['allow'][k]) if k in p['allow'] else None
     if b == 'meter':
-        m = R[p['meter']]; name = p.get('alias', {}).get(k, k)
+        m = R.get(p['meter']); name = METER_NAME.get(k, p.get('alias', {}).get(k, k))
         if p['meter'] == 'opendesign' and k == 'k3.2-flash': name = 'kimi-k3.2-flash'
-        if name not in m or name == 'haiku': return None
-        q = d['budget'][p['meter']]
-        return m[name], q['usd'] * (1 if q['window'] == 'monthly' else p.get('weeks', 30 / 7))
+        if not isinstance(m, dict) or name not in m or name == 'haiku': return None
+        q = d['budget'].get(p['meter']) if isinstance(d.get('budget'), dict) else None
+        usd_budget = q.get('usd') if isinstance(q, dict) else None
+        if isinstance(usd_budget, bool) or not isinstance(usd_budget, (int, float)) or usd_budget <= 0: return None
+        budget = usd_budget * (1 if q.get('window') == 'monthly' else p.get('weeks', 30 / 7))
+        if not isinstance(budget, (int, float)) or budget <= 0: return None   # no measured dollars: no cost
+        return m[name], budget
     return None
 
 # --- cost of one accepted task
 def cost(job, k, eff, period):
     free = is_free(k)
-    rs = [r for r in d['runs'] if r['job'] == job and cost_id(r['key']) == cost_id(k) and (eff is None or r['effort'] == eff)]
+    if k in EXACT_KEY:   # one exact route: only the runs of that route
+        rs = [r for r in d.get('runs', ()) if r.get('route') == EXACT_KEY[k] and r['job'] == job and (eff is None or r['effort'] == eff)]
+    else:
+        rs = [r for r in d['runs'] if r['job'] == job and cost_id(r['key']) == cost_id(k) and (eff is None or r['effort'] == eff)]
     if period == 'before': rs = []
     ok = len(rs) if job == 'reviewing' else sum(r['result'] == 'pass' for r in rs)
     c = {'n': len(rs), 'ok': ok, 'failed': 0 if job == 'reviewing' else sum(r['result'] != 'pass' for r in rs), 'from': min((r['date'] for r in rs), default=None), 'to': max((r['date'] for r in rs), default=None), 'api': None, 'plans': {}}
@@ -95,7 +114,7 @@ def cost(job, k, eff, period):
     if ci in API: c['api'] = tot(API[ci]) / ok
     for p in P['plans']:
         pm = plan_model(p, ci)
-        if pm: c['plans'][p['id']] = tot(pm[0]) / ok / pm[1] * p['price']
+        if pm and pm[1] and carries(p, ci, pm): c['plans'][p['id']] = tot(pm[0]) / ok / pm[1] * p['price']
     return c
 
 
@@ -190,7 +209,8 @@ PLAN = {p['id']: p for p in P['plans']}
 SELL = [p for p in P['plans'] if not p.get('legacy') and not p.get('payg')]
 SURE = {p['id'] for p in SELL if p['priceKind'] == 'published'}
 def where(k):
-    ids = [p['id'] for p in SELL if plan_model(p, cost_id(k)) or p['id'] in P['included'].get(k, {}).get('plans', [])]
+    ci = cost_id(k)
+    ids = [p['id'] for p in SELL if carries(p, ci, plan_model(p, ci)) or p['id'] in P['included'].get(k, {}).get('plans', [])]
     if k in R['codex']: ids.append('codex')
     return ids
 def bestplan(t):
@@ -199,7 +219,7 @@ def bestplan(t):
     return min((p for p in c if c[p] >= .97 * max(c.values())), key=lambda p: PLAN[p]['price'], default=None)
 def tasks(job, k):
     """Accepted tasks for 10 dollars of each plan's price. 12 or more measured tasks = firm, 4 to 11 = early."""
-    c = cost(job, k, None, 'all'); t = {p: 10 / v for p, v in c['plans'].items() if p in SURE}
+    c = cost(job, k, None, 'all'); t = {p: 10 / v for p, v in c['plans'].items() if p in SURE and v > 0}
     return {'n': c['n'], 'firm': c['n'] >= 12, 'api': c['api'], 'by': t, 'best': bestplan(t)}
 def models(rows):
     out = []
@@ -212,6 +232,30 @@ def models(rows):
     return out
 M = models(RATINGS)
 by = {m['key']: m for m in M}
+# --- one exact route of a paid plan: its own row, its own real work, and never
+# a score of another plan. The row stays until the registry holds the route and
+# plans.json holds the plan.
+def work_of(route):
+    rs = [r for r in d.get('runs', ()) if r.get('route') == route]
+    if not rs: return None
+    return {'pass': sum(r.get('result') == 'pass' for r in rs), 'n': len(rs),
+            'from': min(r['date'] for r in rs), 'to': max(r['date'] for r in rs)}
+allowed = set(d.get('routes') or ())
+for route, spec in sorted(REG.EXACT.items()):
+    if route not in allowed or spec['plan'] not in PLAN: continue
+    if spec['key'] in by:
+        row = by[spec['key']]
+    else:
+        row = {'key': spec['key'], 'name': model_name(spec['key']), 'fam': fam(spec['key']), 'free': False,
+               'ended': False, 'offer': False, 'incl': [], 'dims': {}, 'tasks': None, 'reviews': None, 'api': None}
+        M.append(row); by[spec['key']] = row
+    row['route'] = route
+    # The plan of the exact route sells it, even before the meter prices it.
+    ws = where(spec['key']) or [spec['plan']]
+    row['where'] = ws
+    row['from'] = 0 if row['free'] else min((PLAN[p]['price'] for p in ws if p in SURE), default=None)
+    work = work_of(route)
+    if work: row['work'] = work
 # --- the pick of a job: a firm score, free or in a plan up to 20 dollars, and a range that reaches the range of the best firm score. Paid: most tasks for 10 dollars.
 def pick(job):
     f = [m for m in M if job in m['dims'] and m['dims'][job]['firm'] and m['from'] is not None]
@@ -235,10 +279,14 @@ for p in P['plans']:
         pm = plan_model(p, k); c = cost('building', k, None, 'all')
         if p.get('payg'):
             if k == p['std']: q['models'][k] = {'ten': 10 / c['api'], 'n': c['n']}
-        elif pm and (c['plans'].get(p['id']) or any(cost_id(m['key']) == k and p['id'] in m['where'] for m in M)):
+        elif pm and carries(p, k, pm) and (c['plans'].get(p['id']) or any(cost_id(m['key']) == k and p['id'] in m['where'] for m in M)):
             e = c['plans'].get(p['id']); q['models'][k] = {'ten': 10 / e if e else None, 'month': p['price'] / e if e else None, 'n': c['n'], 'budget': pm[1]}
-    if p['basis'] == 'meter': bu = d['budget'][p['meter']]; q['window'] = bu['window']; q['windowUsd'] = bu['usd']
-    q['budgetDate'] = d['budget_at'][:10] if p['basis'] == 'meter' else p['priceDate']
+    if p['basis'] == 'meter':
+        bu = d['budget'].get(p['meter']) if isinstance(d.get('budget'), dict) else None
+        if isinstance(bu, dict) and isinstance(bu.get('usd'), (int, float)) and not isinstance(bu.get('usd'), bool) and bu['usd'] > 0 \
+           and bu.get('window') in ('weekly', '7d', 'monthly', '5h'):
+            q['window'], q['windowUsd'] = bu['window'], bu['usd']
+    q['budgetDate'] = (d.get('budget_at') or p['priceDate'])[:10] if p['basis'] == 'meter' else p['priceDate']
     if not p.get('payg'):
         for m in M:
             if p['id'] in m['where'] and known_name(m['key']): q['models'].setdefault(cost_id(m['key']), {'ten': None, 'month': None, 'n': 0, 'budget': None})
